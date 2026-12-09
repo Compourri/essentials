@@ -1824,6 +1824,15 @@
         "winget": "Rainmeter.Rainmeter",
         "foss": true
     },
+    "retroarch": {
+        "category": "Games",
+        "choco": "retroarch",
+        "content": "RetroArch",
+        "description": "RetroArch is the reference frontend for the libretro API, providing a unified interface for emulators, game engines, and media players.",
+        "link": "https://www.retroarch.com/",
+        "winget": "Libretro.RetroArch",
+        "foss": true
+    },
     "revo": {
         "category": "Utilities",
         "choco": "revo-uninstaller",
