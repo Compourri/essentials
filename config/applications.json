@@ -57,7 +57,7 @@
         "content": "AIMP",
         "description": "AIMP is a feature-rich music player with support for various audio formats, playlists, and customizable user interface.",
         "link": "https://www.aimp.ru/",
-        "winget": "AIMP.AIMP"
+        "winget": "na"
     },
     "alacritty": {
         "category": "Utilities",
@@ -431,7 +431,7 @@
         "content": "Deluge",
         "description": "Deluge is a free and open-source BitTorrent client. It features a user-friendly interface, support for plugins, and the ability to manage torrents remotely.",
         "link": "https://deluge-torrent.org/",
-        "winget": "DelugeTeam.Deluge",
+        "winget": "na",
         "foss": true
     },
     "deskflow": {
@@ -607,7 +607,7 @@
         "content": "Emulation Station",
         "description": "Emulation Station is a graphical and themeable emulator front-end that allows you to access all your favorite games in one place.",
         "link": "https://emulationstation.org/",
-        "winget": "Emulationstation.Emulationstation",
+        "winget": "na",
         "foss": true
     },
     "entauth": {
@@ -656,8 +656,8 @@
     "ESETonline": {
         "category": "Security",
         "choco": "na",
-        "content": "ESET Online",
-        "description": "Expert removal of malware—clean viruses and spyware from your computer.",
+        "content": "ESET AV Remover",
+        "description": "Removes almost any antivirus software installed on your system so a new security product can be installed cleanly.",
         "link": "https://www.eset.com/int/support/av-rem",
         "winget": "ESET.AVRemover"
     },
@@ -739,7 +739,7 @@
         "content": "Files",
         "description": "Alternative file explorer.",
         "link": "https://github.com/files-community/Files",
-        "winget": "na",
+        "winget": "FilesCommunity.Files",
         "foss": true
     },
     "firealpaca": {
@@ -1468,7 +1468,7 @@
         "content": "Okular",
         "description": "Okular is a versatile document viewer with advanced features.",
         "link": "https://okular.kde.org/",
-        "winget": "KDE.Okular",
+        "winget": "KDE.Okular.AppX",
         "foss": true
     },
     "ollama": {
@@ -1936,15 +1936,6 @@
         "description": "Slack is a collaboration hub that connects teams and facilitates communication through channels, messaging, and file sharing.",
         "link": "https://slack.com/",
         "winget": "SlackTechnologies.Slack"
-    },
-    "spacedrive": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "Spacedrive",
-        "description": "Spacedrive is a file manager that offers cloud storage integration and file synchronization across devices.",
-        "link": "https://www.spacedrive.com/",
-        "winget": "spacedrive.Spacedrive",
-        "foss": true
     },
     "spacesniffer": {
         "category": "Utilities",
@@ -2624,15 +2615,6 @@
         "description": "TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.",
         "link": "https://www.teamspeak.com/",
         "winget": "TeamSpeakSystems.TeamSpeakClient",
-        "foss": false
-    },
-    "teamspeak6": {
-        "category": "Communications",
-        "choco": "na",
-        "content": "TeamSpeak 6",
-        "description": "TEAMSPEAK. YOUR TEAM. YOUR RULES. Use crystal clear sound to communicate with your teammates cross-platform with military-grade security, lag-free performance & unparalleled reliability and uptime.",
-        "link": "https://www.teamspeak.com/",
-        "winget": "TeamSpeakSystems.TeamSpeakClient.Beta.6",
         "foss": false
     },
     "1password": {
