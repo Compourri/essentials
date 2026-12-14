@@ -4,7 +4,7 @@ function Invoke-WinUtilISOScript {
         Prepares copied Windows setup media without modifying its install image.
 
     .DESCRIPTION
-        Stages WinUtil's AppX removal, registry tweaks, and scheduled-task cleanup
+        Stages Essentials' AppX removal, registry tweaks, and scheduled-task cleanup
         in the answer file for first logon, writes sources\ei.cfg for the selected
         edition, and optionally adds current-system drivers to boot.wim index 2 and
         one install.wim index.
@@ -511,11 +511,11 @@ Retail
         $appxList = ($appxPackages | ForEach-Object { "    '$_'" }) -join "`r`n"
         $postInstallScript = @"
 `$ErrorActionPreference = 'Continue'
-`$logPath = 'C:\Windows\Setup\Scripts\WinUtil-PostInstall.log'
+`$logPath = 'C:\Windows\Setup\Scripts\Essentials-PostInstall.log'
 Start-Transcript -Path `$logPath -Append -ErrorAction SilentlyContinue
 
 try {
-    Write-Host 'WinUtil: Removing provisioned AppX packages...'
+    Write-Host 'Essentials: Removing provisioned AppX packages...'
     `$packages = @(
 $appxList
     )
@@ -553,7 +553,7 @@ $appxList
         reg.exe delete "`$contentDeliveryManager\SuggestedApps" /f 2>&1 | Out-Null
     }
 
-    Write-Host 'WinUtil: Applying registry tweaks...'
+    Write-Host 'Essentials: Applying registry tweaks...'
     Set-WinUtilRegistryValue 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager' 'ShippedWithReserves' 'REG_DWORD' '0'
     Set-WinUtilRegistryValue 'HKLM\SYSTEM\CurrentControlSet\Control\BitLocker' 'PreventDeviceEncryption' 'REG_DWORD' '1'
     Set-WinUtilRegistryValue 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Chat' 'ChatIcon' 'REG_DWORD' '3'
@@ -626,7 +626,7 @@ $appxList
     Set-WinUtilRegistryValue 'HKCU\Software\Microsoft\InputPersonalization\TrainedDataStore' 'HarvestContacts' 'REG_DWORD' '0'
     Set-WinUtilRegistryValue 'HKCU\Software\Microsoft\Personalization\Settings' 'AcceptedPrivacyPolicy' 'REG_DWORD' '0'
 
-    Write-Host 'WinUtil: Removing scheduled task definitions...'
+    Write-Host 'Essentials: Removing scheduled task definitions...'
     `$taskPaths = @(
         'C:\Windows\System32\Tasks\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser',
         'C:\Windows\System32\Tasks\Microsoft\Windows\Customer Experience Improvement Program',
@@ -643,7 +643,7 @@ $appxList
     foreach (`$taskPath in `$taskPaths) { Remove-Item -LiteralPath `$taskPath -Recurse -Force -ErrorAction SilentlyContinue }
 
     Start-Process -FilePath 'C:\Windows\System32\OneDriveSetup.exe' -ArgumentList '/uninstall' -Wait -ErrorAction SilentlyContinue
-    Write-Host 'WinUtil: Post-install customization complete.'
+    Write-Host 'Essentials: Post-install customization complete.'
 } finally {
     Stop-Transcript -ErrorAction SilentlyContinue
 }
@@ -694,13 +694,13 @@ $appxList
         [void]$installFrom.AppendChild($metadata)
 
         $postInstallFile = $xmlDoc.CreateElement('File', $extensions.NamespaceURI)
-        $postInstallFile.SetAttribute('path', 'C:\Windows\Setup\Scripts\WinUtil-PostInstall.ps1')
+        $postInstallFile.SetAttribute('path', 'C:\Windows\Setup\Scripts\Essentials-PostInstall.ps1')
         $postInstallFile.InnerText = $postInstallScript
         [void]$extensions.AppendChild($postInstallFile)
 
-        $firstLogonFile.InnerText = "& 'C:\Windows\Setup\Scripts\WinUtil-PostInstall.ps1';`r`n`r`n$($firstLogonFile.InnerText.Trim())"
+        $firstLogonFile.InnerText = "& 'C:\Windows\Setup\Scripts\Essentials-PostInstall.ps1';`r`n`r`n$($firstLogonFile.InnerText.Trim())"
 
-        $null = & $Logger 'Added WinUtil post-install AppX, registry, and scheduled-task customizations to autounattend.xml.'
+        $null = & $Logger 'Added Essentials post-install AppX, registry, and scheduled-task customizations to autounattend.xml.'
         return $xmlDoc.OuterXml
     }
 
@@ -745,7 +745,7 @@ $appxList
             $useConfigurationSet.InnerText = 'true'
             [System.IO.File]::WriteAllText((Join-Path $ContentRoot 'autounattend.xml'), $xmlDoc.OuterXml, [System.Text.UTF8Encoding]::new($false))
         }
-        & $Logger "Staged $stagedCount WinUtil setup script fallback files at '$setupScriptsRoot'."
+        & $Logger "Staged $stagedCount Essentials setup script fallback files at '$setupScriptsRoot'."
     }
 
     if (-not (Test-Path $ISOContentsDir)) {
@@ -759,7 +759,7 @@ $appxList
     $preparedAutoUnattendXml = Add-WinUtilISOSetupCustomizations -XmlContent $AutoUnattendXml -InstallImageIndex $InstallImageIndex -Logger $Log
     $unattendPath = Join-Path $ISOContentsDir "autounattend.xml"
     [System.IO.File]::WriteAllText($unattendPath, $preparedAutoUnattendXml, [System.Text.UTF8Encoding]::new($false))
-    & $Log "Written autounattend.xml with WinUtil setup customizations to ISO root ($unattendPath)."
+    & $Log "Written autounattend.xml with Essentials setup customizations to ISO root ($unattendPath)."
     Add-WinUtilISOSetupScriptFallback -ContentRoot $ISOContentsDir -XmlContent $preparedAutoUnattendXml -Logger $Log
 
     Write-WinUtilISOEditionConfig -ContentRoot $ISOContentsDir -EditionId $InstallEditionId -Logger $Log

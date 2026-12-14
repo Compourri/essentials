@@ -16,7 +16,7 @@ $script += Get-ChildItem -Path functions -Recurse -File | ForEach-Object {
     Get-Content -Path $_.FullName -Raw
 }
 
-Get-ChildItem config | ForEach-Object {
+Get-ChildItem config -File -Filter *.json | ForEach-Object {
     $obj = Get-Content -Path $_.FullName -Raw | ConvertFrom-Json
 
     if ($_.Name -eq "applications.json") {
@@ -32,6 +32,14 @@ Get-ChildItem config | ForEach-Object {
     $sync.configs[$_.BaseName] = $obj
     $script += "`$sync.configs.$($_.BaseName) = @'`r`n$json`r`n'@ | ConvertFrom-Json"
 }
+
+# Embed the bundled app icons so the Install tab never waits on a favicon service.
+$icons = [ordered]@{}
+Get-ChildItem -Path (Join-Path $PSScriptRoot "config\icons") -Filter *.png -File -ErrorAction SilentlyContinue | ForEach-Object {
+    $icons[$_.BaseName] = [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))
+}
+$iconsJson = ([pscustomobject]$icons) | ConvertTo-Json -Compress
+$script += "`$sync.configs.icons = @'`r`n$iconsJson`r`n'@ | ConvertFrom-Json"
 
 $xaml = Get-Content -Path xaml\inputXML.xaml -Raw
 $script += "`$inputXML = @'`r`n$xaml`r`n'@"

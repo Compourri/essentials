@@ -27,8 +27,8 @@ function Get-WinUtilRecentLogs {
     }
 
     $cutoff = (Get-Date).AddDays(-$Days)
-    $logFiles = Get-ChildItem -LiteralPath $LogDirectory -Filter "winutil_*.log" -File -ErrorAction Stop |
-        Where-Object { $_.LastWriteTime -ge $cutoff } |
+    $logFiles = Get-ChildItem -LiteralPath $LogDirectory -Filter "essentials_*.log" -File -ErrorAction Stop |
+        Where-Object { $_.LastWriteTime -ge $cutoff -and $_.Name -notlike "*_transcript.log" } |
         Sort-Object LastWriteTime
 
     $sections = foreach ($logFile in $logFiles) {

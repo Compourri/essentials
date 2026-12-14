@@ -13,6 +13,10 @@ BeforeAll {
     function Set-WinUtilService {
         param($Name, $StartupType)
     }
+    function Get-Service {
+        [CmdletBinding()]
+        param($Name)
+    }
     function Set-WinUtilRegistry {
         param($Name, $Path, $Type, $Value)
     }
@@ -137,9 +141,16 @@ Describe "Invoke-WinUtilTweaks" {
     }
 
     It "uses original registry values and service startup types in undo mode" {
+        Mock Get-Service {
+            [pscustomobject]@{
+                Name = "DiagTrack"
+                StartType = "Disabled"
+            }
+        } -ParameterFilter { $Name -eq "DiagTrack" }
+
         Invoke-WinUtilTweaks -CheckBox "WPFTweaksExample" -undo $true
 
-        Should -Invoke -CommandName Get-Service -Times 0 -Exactly
+        Should -Invoke -CommandName Get-Service -Times 1 -Exactly
         Should -Invoke -CommandName Set-WinUtilService -Times 1 -Exactly -ParameterFilter {
             $Name -eq "DiagTrack" -and $StartupType -eq "Automatic"
         }
@@ -188,7 +199,7 @@ Describe "Invoke-WinUtilTweaks completion status" {
 
     BeforeEach {
         $script:testRoot = Join-Path ([System.IO.Path]::GetTempPath()) "winutil-tweaks-$([guid]::NewGuid())"
-        $script:logPath = Join-Path $script:testRoot "logs\winutil_2026-09-15_12-00-00.log"
+        $script:logPath = Join-Path $script:testRoot "logs\essentials_2026-09-15_12-00-00.log"
         $script:sync = [Hashtable]::Synchronized(@{
             logPath = $script:logPath
             configs = @{
@@ -216,10 +227,12 @@ Describe "Invoke-WinUtilTweaks completion status" {
         $global:WinUtilJobErrorCount = 3
 
         Mock Write-Host { }
+        Mock Write-WinUtilHost { }
         Mock Write-Warning { }
     }
 
     AfterEach {
+        Close-WinUtilLog
         Remove-Variable -Name sync -Scope Script -ErrorAction SilentlyContinue
         Remove-Variable -Name WinUtilJobErrorCount -Scope Global -ErrorAction SilentlyContinue
         Remove-Item -Path $script:testRoot -Recurse -Force -ErrorAction SilentlyContinue

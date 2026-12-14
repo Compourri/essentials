@@ -45,10 +45,10 @@ function Write-WinUtilJobBanner {
     $border = "=" * ($longest + 6)
     $colour = if ($Level -eq "ERROR") { "Red" } else { "Cyan" }
 
-    Write-Host ""
-    Write-Host $border -ForegroundColor $colour
+    Write-WinUtilHost ""
+    Write-WinUtilHost -Object $border -ForegroundColor $colour
     foreach ($line in $lines) {
-        Write-Host ("-- {0}$(' ' * ($longest - $line.Length)) --" -f $line) -ForegroundColor $colour
+        Write-WinUtilHost -Object ("-- {0}$(' ' * ($longest - $line.Length)) --" -f $line) -ForegroundColor $colour
     }
-    Write-Host $border -ForegroundColor $colour
+    Write-WinUtilHost -Object $border -ForegroundColor $colour
 }

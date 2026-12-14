@@ -1,3 +1,218 @@
+Function Get-WinUtilPowerShellVersion {
+    param ([string]$Path)
+    & $Path -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+}
+
+Function Get-WinUtilPowerShellArchitecture {
+    param ([string]$Path)
+    & $Path -NoLogo -NoProfile -Command '[System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString()'
+}
+
+Function Test-WinUtilPowerShellMSIUpgradeAllowed {
+    # WinGet has no structured pin-list output, and list filters are not honored by all versions.
+    # Conservatively leave upgrades to WinGet whenever any pins exist or the check fails.
+    try {
+        $pinOutput = @(& winget pin list --accept-source-agreements --disable-interactivity 2>&1)
+        if ($LASTEXITCODE -ne 0 -or $pinOutput.Count -eq 0) { return $false }
+        $text = $pinOutput -join "`n"
+        $text = $text -replace '\x1B\[[0-9;]*[A-Za-z]', ''
+        return $text -notmatch '(?m)^\s*-{3,}\s*$'
+    } catch {
+        return $false
+    }
+}
+
+Function Update-WinUtilPowerShellMSI {
+    $candidates = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*","HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue |
+        Where-Object {
+            $_.WindowsInstaller -eq 1 -and
+            $_.DisplayName -match '^PowerShell\s+7(?:\.\d+){0,3}(?:-(?:x64|x86|arm64))?(?:\s|$)' -and
+            $_.DisplayName -notmatch "preview|daily"
+        }
+    $locations = @()
+    foreach ($candidate in $candidates) {
+        $location = $candidate.InstallLocation
+        if (-not $location) {
+            # The official MSI registers its location here, not in the uninstall record.
+            $registration = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\PowerShellCore\InstalledVersions\*","HKLM:\SOFTWARE\WOW6432Node\Microsoft\PowerShellCore\InstalledVersions\*" -ErrorAction SilentlyContinue |
+                Where-Object { $_.ProductCode -and $_.ProductCode -eq $candidate.PSChildName } |
+                Select-Object -First 1
+            $location = $registration.InstallLocation
+        }
+        if ($location -and (Test-Path -LiteralPath (Join-Path $location "pwsh.exe"))) {
+            $location = ([string]$location).TrimEnd([char[]]'\/')
+            if ($locations -notcontains $location) { $locations += $location }
+        }
+    }
+
+    if ($locations.Count -eq 0) {
+        return [pscustomobject]@{
+            Outcome = "NotInstalled"
+            Detail = "PowerShell is not installed through MSI"
+        }
+    }
+
+    if ($locations.Count -gt 1) {
+        $detail = "Multiple stable PowerShell MSI installations detected; upgrade each installation manually. No direct MSI upgrade was attempted."
+        Write-WinUtilLog -Level "ERROR" -Component "Package" -Message $detail
+        return [pscustomobject]@{ Outcome = "Failed"; ExitCode = -1; Detail = $detail }
+    }
+    $msi = [pscustomobject]@{ InstallLocation = $locations[0] }
+
+    if (-not (Test-WinUtilPowerShellMSIUpgradeAllowed)) {
+        Write-WinUtilLog -Component "Package" -Message "Skipping direct PowerShell MSI upgrade: WinGet pins exist or their state could not be verified."
+        return [pscustomobject]@{
+            Outcome = "Skipped"
+            Detail = "WinGet pins exist or their state could not be verified; MSI upgrade skipped"
+        }
+    }
+
+    try {
+        $installed = Get-WinUtilPowerShellVersion (Join-Path $msi.InstallLocation "pwsh.exe")
+        $release = Invoke-RestMethod "https://api.github.com/repos/PowerShell/PowerShell/releases/latest" -TimeoutSec 30
+        $latest = ([string]$release.tag_name).TrimStart("v")
+
+        if ([version]$installed -ge [version]$latest) {
+            Write-WinUtilLog -Component "Package" -Message "PowerShell is already current ($installed)"
+            return [pscustomobject]@{
+                Outcome = "Skipped"
+                Detail = "PowerShell is already current"
+            }
+        }
+
+        $arch = ([string](Get-WinUtilPowerShellArchitecture (Join-Path $msi.InstallLocation "pwsh.exe"))).Trim().ToLowerInvariant()
+        if ($arch -notin @("x64", "x86", "arm64")) {
+            throw "Unsupported installed PowerShell architecture: $arch"
+        }
+        $asset = $release.assets |
+            Where-Object { $_.name -match "^PowerShell-.*-win-$arch\.msi$" } |
+            Select-Object -First 1
+
+        if (-not $asset) {
+            throw "No PowerShell MSI found for $arch"
+        }
+
+        $msiPath = Join-Path $env:TEMP "PowerShell-$arch-$([guid]::NewGuid()).msi"
+
+        try {
+            Invoke-WebRequest $asset.browser_download_url -OutFile $msiPath -UseBasicParsing -TimeoutSec 300
+
+            if ($asset.digest) {
+                $hash = (Get-FileHash -LiteralPath $msiPath -Algorithm SHA256).Hash.ToLowerInvariant()
+                if ($hash -ne $asset.digest.Replace("sha256:", "").ToLowerInvariant()) {
+                    throw "PowerShell MSI SHA256 verification failed"
+                }
+            }
+
+            $signature = Get-AuthenticodeSignature -LiteralPath $msiPath
+            if (
+                $signature.Status -ne "Valid" -or
+                -not $signature.SignerCertificate -or
+                $signature.SignerCertificate.Subject -notmatch '(^|,\s*)CN=Microsoft Corporation(,|$)'
+            ) {
+                throw "PowerShell MSI signature verification failed"
+            }
+
+            $install = Start-Process msiexec.exe -ArgumentList "/i `"$msiPath`" /qn /norestart" -Wait -PassThru
+
+            if ($install.ExitCode -notin @(0,3010,1641)) {
+                throw "PowerShell MSI installation failed with exit code $($install.ExitCode)"
+            }
+
+            $detail = switch ($install.ExitCode) {
+                3010 { "PowerShell MSI upgrade succeeded; a restart is required to finish" }
+                1641 { "PowerShell MSI upgrade succeeded; the installer started a restart" }
+                default { "PowerShell MSI upgrade succeeded" }
+            }
+            Write-WinUtilLog -Component "Package" -Message "$detail (exit code $($install.ExitCode))"
+            if ($install.ExitCode -in @(3010, 1641)) { Write-Host $detail }
+
+            return [pscustomobject]@{
+                Outcome = "Succeeded"
+                ExitCode = $install.ExitCode
+                Detail = $detail
+            }
+        }
+        finally {
+            Remove-Item -LiteralPath $msiPath -Force -ErrorAction SilentlyContinue
+        }
+    }
+    catch {
+        Write-WinUtilLog -Level "ERROR" -Component "Package" -Message "PowerShell MSI upgrade failed: $($_.Exception.Message)"
+
+        return [pscustomobject]@{
+            Outcome = "Failed"
+            ExitCode = -1
+            Detail = "PowerShell MSI upgrade failed: $($_.Exception.Message)"
+        }
+    }
+}
+
+Function Install-WinUtilChromeMSI {
+    param (
+        [ValidateSet("x86", "x64", "arm64")]
+        [string]$Architecture = ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant())
+    )
+
+    # Google republishes the same stable MSI URLs whenever Chrome changes, so the hash in a
+    # WinGet manifest can go stale between releases. The vendor MSI is signed by Google LLC;
+    # verifying that signature is safer than bypassing WinGet's hash check while elevated.
+    $installers = @{
+        x86   = "googlechromestandaloneenterprise.msi"
+        x64   = "googlechromestandaloneenterprise64.msi"
+        arm64 = "googlechromestandaloneenterprise_arm64.msi"
+    }
+    $url = "https://dl.google.com/dl/chrome/install/$($installers[$Architecture])"
+    $msiPath = Join-Path $env:TEMP "Chrome-$Architecture-$([guid]::NewGuid()).msi"
+
+    try {
+        Write-WinUtilLog -Component "Package" -Message "Chrome WinGet manifest hash is stale; installing the signed vendor MSI directly"
+
+        Invoke-WebRequest -Uri $url -OutFile $msiPath -UseBasicParsing -TimeoutSec 300
+
+        $signature = Get-AuthenticodeSignature -LiteralPath $msiPath
+        if (
+            $signature.Status -ne "Valid" -or
+            -not $signature.SignerCertificate -or
+            $signature.SignerCertificate.Subject -notmatch '(^|,\s*)CN=Google LLC(,|$)'
+        ) {
+            throw "Chrome MSI signature verification failed"
+        }
+
+        $install = Start-Process msiexec.exe -ArgumentList "/i `"$msiPath`" /qn /norestart" -Wait -PassThru
+
+        if ($install.ExitCode -notin @(0, 3010, 1641)) {
+            throw "Chrome MSI installation failed with exit code $($install.ExitCode)"
+        }
+
+        $detail = switch ($install.ExitCode) {
+            3010 { "Chrome vendor MSI install succeeded; a restart is required to finish" }
+            1641 { "Chrome vendor MSI install succeeded; the installer started a restart" }
+            default { "Chrome vendor MSI install succeeded after WinGet hash mismatch" }
+        }
+        Write-WinUtilLog -Component "Package" -Message "$detail (exit code $($install.ExitCode))"
+        if ($install.ExitCode -in @(3010, 1641)) { Write-WinUtilHost $detail }
+
+        return [pscustomobject]@{
+            Outcome = "Succeeded"
+            ExitCode = $install.ExitCode
+            Detail = $detail
+        }
+    }
+    catch {
+        Write-WinUtilLog -Level "ERROR" -Component "Package" -Message "Chrome vendor MSI install failed: $($_.Exception.Message)"
+
+        return [pscustomobject]@{
+            Outcome = "Failed"
+            ExitCode = -1
+            Detail = "Chrome vendor MSI install failed: $($_.Exception.Message)"
+        }
+    }
+    finally {
+        Remove-Item -LiteralPath $msiPath -Force -ErrorAction SilentlyContinue
+    }
+}
+
 Function Install-WinUtilProgramWinget {
     <#
 
@@ -30,9 +245,8 @@ Function Install-WinUtilProgramWinget {
     # APPINSTALLER_CLI_ERROR_INSTALLER_HASH_MISMATCH (0x8A150011). The manifest hash no longer
     # matches the file the vendor CDN serves. Evergreen bootstrappers such as
     # Microsoft.Office's setup.exe change without a manifest update, so this recurs for them.
-    # WinGet blocks --ignore-security-hash when elevated, and WinUtil is always elevated, so
-    # the hash cannot be overridden here; the user must retry once the manifest is fixed or
-    # install from the vendor.
+    # WinGet blocks --ignore-security-hash when elevated, and WinUtil is always elevated. Most
+    # packages must wait for a manifest fix; Google.Chrome has a signed vendor MSI fallback.
     $hashMismatch = -1978335215
 
     # WinGet reports "there was nothing to do" through the exit code rather than as success
@@ -57,6 +271,25 @@ Function Install-WinUtilProgramWinget {
         }
 
         $upgradeAll = $Action -eq "Upgrade" -and $program -eq "all"
+
+        if (($Action -in @("Install", "Upgrade") -and $program -eq "Microsoft.PowerShell") -or $upgradeAll) {
+            $result = Update-WinUtilPowerShellMSI
+
+            if ($result.Outcome -ne "NotInstalled") {
+                [pscustomobject]@{
+                    Package  = "Microsoft.PowerShell"
+                    Manager  = "msi"
+                    Action   = $Action
+                    ExitCode = $result.ExitCode
+                    Outcome  = $result.Outcome
+                    Detail   = $result.Detail
+                }
+
+                # Upgrade All must still update the other packages after reporting the MSI outcome.
+                if (-not $upgradeAll) { continue }
+            }
+        }
+
         $source = if ($upgradeAll) { "all configured sources" } else { "winget" }
         if (-not $upgradeAll -and $program.StartsWith("msstore:", [System.StringComparison]::OrdinalIgnoreCase)) {
             $source = "msstore"
@@ -68,6 +301,7 @@ Function Install-WinUtilProgramWinget {
         $outcome = "Failed"
         $detail = "no result"
         $exitCode = -1
+        $manager = "winget"
 
         $arguments = switch ($Action) {
             "Uninstall" { @("uninstall", "--id", $program, "--source", $source, "--silent") }
@@ -98,10 +332,16 @@ Function Install-WinUtilProgramWinget {
         } elseif ($exitCode -eq $adminContextProhibited) {
             $outcome = "Skipped"
             $detail = switch ($Action) {
-                "Install" { "already installed for the current user; elevated WinUtil cannot update it" }
-                "Upgrade" { "not upgraded; installed for the current user and elevated WinUtil cannot modify it" }
-                "Uninstall" { "remains installed for the current user; elevated WinUtil cannot uninstall it" }
+                "Install" { "already installed for the current user; elevated Essentials cannot update it" }
+                "Upgrade" { "not upgraded; installed for the current user and elevated Essentials cannot modify it" }
+                "Uninstall" { "remains installed for the current user; elevated Essentials cannot uninstall it" }
             }
+        } elseif ($exitCode -eq $hashMismatch -and $Action -in @("Install", "Upgrade") -and $program -eq "Google.Chrome") {
+            $fallback = Install-WinUtilChromeMSI
+            $manager = "vendor-msi"
+            $exitCode = $fallback.ExitCode
+            $outcome = $fallback.Outcome
+            $detail = $fallback.Detail
         } elseif ($exitCode -eq $hashMismatch) {
             $outcome = "Failed"
             $detail = "installer hash mismatch (0x8A150011): the winget manifest hash no longer matches the file on the vendor CDN; override is blocked when elevated - run 'winget source update' and retry later, or install from the vendor. See https://learn.microsoft.com/windows/package-manager/winget/returnCodes"
@@ -113,11 +353,13 @@ Function Install-WinUtilProgramWinget {
         }
 
         $level = if ($outcome -eq "Failed") { "ERROR" } else { "INFO" }
-        Write-WinUtilLog -Level $level -Component "Package" -Message "$Action winget package $($outcome.ToLowerInvariant()): $program ($detail)"
+        $packageLabel = if ($manager -eq "winget") { "winget package" } else { "vendor MSI package" }
+
+        Write-WinUtilLog -Level $level -Component "Package" -Message "$Action $packageLabel $($outcome.ToLowerInvariant()): $program ($detail)"
 
         [pscustomobject]@{
             Package = $program
-            Manager = "winget"
+            Manager = $manager
             Action = $Action
             ExitCode = $exitCode
             Outcome = $outcome

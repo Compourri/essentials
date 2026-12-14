@@ -7,6 +7,7 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 BeforeAll {
     $script:repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
     . (Join-Path $script:repoRoot "functions\private\Invoke-WinUtilCurrentSystem.ps1")
+    . (Join-Path $script:repoRoot "functions\private\Test-WinUtilPackageManager.ps1")
     . (Join-Path $script:repoRoot "functions\private\Set-WinUtilRegistry.ps1")
     . (Join-Path $script:repoRoot "functions\private\Set-WinUtilService.ps1")
     . (Join-Path $script:repoRoot "functions\public\Invoke-WPFPanelAutologin.ps1")
@@ -20,7 +21,7 @@ BeforeAll {
     }
     # The CLI path is what these tests cover; the module path is verified against real winget
     function Step-WinUtilJob { param([string]$Status, [int]$Percent, [string]$State, [string]$Overlay, [switch]$Hide) }
-    function Write-WinUtilLog { }
+    function Write-WinUtilLog { param($Message, $Level, $Component, [switch]$Detail) }
 }
 
 Describe "Invoke-WPFPanelAutologin" {
@@ -114,7 +115,7 @@ Describe "Invoke-WinUtilCurrentSystem installed apps" {
     It "matches the primary Chocolatey package ID in one list call" {
         $result = @(Invoke-WinUtilCurrentSystem -CheckBox "choco")
 
-        $result | Should -Be @("WPFInstallGit")
+        $result | Should -Be @("WPFInstallGit", "WPFInstallChatGPT")
         Should -Invoke -CommandName choco -Times 1 -Exactly
         $script:chocoArguments | Should -Be @("list")
     }
@@ -140,6 +141,8 @@ Describe "Set-WinUtilRegistry" {
         Mock New-Item { }
         Mock Set-ItemProperty { }
         Mock Remove-ItemProperty { }
+        # A value exists unless a test throws the provider's error for a missing key or value
+        Mock Get-ItemProperty { }
     }
 
     It "creates a missing registry path before setting a value" {
@@ -186,6 +189,9 @@ Describe "Set-WinUtilRegistry" {
         $registryPath = "HKLM:\Software\WinUtilTest"
         $script:testPathResults["HKU:\"] = $true
         $script:testPathResults[$registryPath] = $true
+        Mock Get-ItemProperty { [pscustomobject]@{ ObsoleteValue = "old" } } -ParameterFilter {
+            $Path -eq $registryPath -and $Name -eq "ObsoleteValue"
+        }
         Set-WinUtilRegistry -Path $registryPath -Name "ObsoleteValue" -Type "String" -Value "<RemoveEntry>"
 
         Should -Invoke -CommandName Set-ItemProperty -Times 0 -Exactly

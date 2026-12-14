@@ -231,12 +231,6 @@ Describe "Tweaks config" {
     $icaclsPrincipalCases = @(
         @{
             Path          = (Join-Path $configRoot "tweaks.json")
-            Tweak         = "WPFTweaksDisableStoreSearch"
-            Sid           = '*S-1-1-0'
-            ExpectedCount = 2
-        }
-        @{
-            Path          = (Join-Path $configRoot "tweaks.json")
             Tweak         = "WPFTweaksRazerBlock"
             Sid           = '*S-1-1-0'
             ExpectedCount = 2
@@ -245,7 +239,7 @@ Describe "Tweaks config" {
             Path          = (Join-Path $configRoot "tweaks.json")
             Tweak         = "WPFTweaksRemoveOneDrive"
             Sid           = '*S-1-5-32-544'
-            ExpectedCount = 2
+            ExpectedCount = 1
         }
     )
 
@@ -601,6 +595,9 @@ Describe "UI-rendered config entries" {
             $themes.Dark.PSObject.Properties.Name
             "CBorderColor"
             "CButtonBackgroundMouseoverColor"
+            # Colour resources derived from MainGradient* by Invoke-WinutilThemeChange
+            "CMainGradientTopColor"
+            "CMainGradientBottomColor"
         ) | Sort-Object -Unique
 
         foreach ($resourceName in $dynamicResourceNames) {

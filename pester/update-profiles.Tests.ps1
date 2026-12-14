@@ -40,6 +40,39 @@ BeforeAll {
         )
     }
 
+    function Get-TestServiceKeyAcl {
+        param(
+            [string[]]$DenySid = @()
+        )
+
+        $acl = New-Object System.Security.AccessControl.RegistrySecurity
+        $allowSystem = New-Object System.Security.AccessControl.RegistryAccessRule(
+            (New-Object System.Security.Principal.SecurityIdentifier("S-1-5-18")),
+            [System.Security.AccessControl.RegistryRights]::FullControl,
+            [System.Security.AccessControl.InheritanceFlags]::None,
+            [System.Security.AccessControl.PropagationFlags]::None,
+            [System.Security.AccessControl.AccessControlType]::Allow
+        )
+        $acl.AddAccessRule($allowSystem)
+
+        foreach ($sid in $DenySid) {
+            $denyRule = New-Object System.Security.AccessControl.RegistryAccessRule(
+                (New-Object System.Security.Principal.SecurityIdentifier($sid)),
+                [System.Security.AccessControl.RegistryRights]"SetValue, CreateSubKey, Delete",
+                [System.Security.AccessControl.InheritanceFlags]::None,
+                [System.Security.AccessControl.PropagationFlags]::None,
+                [System.Security.AccessControl.AccessControlType]::Deny
+            )
+            $acl.AddAccessRule($denyRule)
+        }
+
+        return $acl
+    }
+
+    $script:updateServiceKeys = @("BITS", "wuauserv", "UsoSvc", "WaaSMedicSvc") | ForEach-Object {
+        "HKLM:\SYSTEM\CurrentControlSet\Services\$_"
+    }
+
     $script:updateTaskPaths = @(
         '\Microsoft\Windows\InstallService\*',
         '\Microsoft\Windows\UpdateOrchestrator\*',
@@ -55,6 +88,7 @@ Describe "Invoke-WPFUpdatesdisable" {
         Mock Write-Host { }
         Mock Write-WinUtilLog { }
         Mock Show-WinUtilMessage { "Yes" }
+        Mock Test-Path { $false }
         Mock New-Item { }
         Mock Set-ItemProperty { }
         Mock Set-Service { }
@@ -160,6 +194,9 @@ Describe "Invoke-WPFUpdatesdefault" {
         }
         Mock Set-Service { }
         Mock Start-Service { }
+        Mock Set-ItemProperty { }
+        Mock Get-Acl { Get-TestServiceKeyAcl }
+        Mock Set-Acl { }
         Mock Get-ScheduledTask {
             [pscustomobject]@{
                 TaskPath = $TaskPath
@@ -250,9 +287,11 @@ Describe "Invoke-WPFUpdatessecurity" {
     BeforeEach {
         Mock Write-Host { }
         Mock Write-WinUtilLog { }
+        Mock Test-Path { $false }
         Mock New-Item { }
         Mock Set-ItemProperty { }
         Mock Remove-ItemProperty { }
+        Mock Get-ItemProperty { }
         Mock Set-Service { }
         Mock Start-Service { }
         Mock Get-ScheduledTask {

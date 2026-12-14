@@ -231,6 +231,13 @@ $sync.Buttons = [System.Collections.Generic.List[PSObject]]::new()
 $sync.preferences = @{}
 # Name of the job currently running, or $null when idle. Owned by Start-WinUtilJob.
 $sync.ActiveJob = $null
+# User actions waiting for the slot, oldest first. Changed only under $sync.SyncRoot.
+$sync.JobQueue = [System.Collections.Generic.List[object]]::new()
+# True from a job's release until the queued job that follows it claims the slot, so a new action
+# cannot take the slot ahead of the queue.
+$sync.JobHandoff = $false
+# A modal close question must not start a different queued job behind its prompt.
+$sync.JobClosePromptOpen = $false
 # Serializes worker-pool startup with recycling and shutdown.
 $sync.RunspacePoolLock = [object]::new()
 # Serializes the speculative and UI-thread taskbar overlay renderers.
@@ -253,17 +260,10 @@ $winutildir = "$env:LocalAppData\winutil"
 $sync.winutildir = $winutildir
 
 $logdir = "$winutildir\logs"
-# Start-Transcript fails outright when the directory is missing, which is every first run
-if (-not (Test-Path $logdir)) {
-    New-Item -ItemType Directory -Path $logdir -Force | Out-Null
-}
-# The structured log stays a silent file record (Write-WinUtilLog appends with a mutex),
-# while the transcript captures the console. Keeping them on separate files lets INFO
-# entries stay out of the terminal without losing them, and avoids competing file
-# handles since Start-Transcript locks its file exclusively.
+# The session log is owned by Write-WinUtilLog: one shared writer keeps it open for the run,
+# so it needs no transcript and every runspace can append to the same file. The directory is
+# created on first use.
 $sync.logPath = "$logdir\essentials_$dateTime.log"
-$sync.transcriptPath = "$logdir\essentials_${dateTime}_transcript.log"
-Start-Transcript -Path $sync.transcriptPath -Append -NoClobber | Out-Null
 
 $Host.UI.RawUI.WindowTitle = "Essentials"
 Clear-Host

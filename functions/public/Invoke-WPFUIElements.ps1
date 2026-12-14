@@ -384,7 +384,7 @@ function Invoke-WPFUIElements {
                                         $this.SelectedItem = @($this.Items) | Where-Object Content -EQ $previousState | Select-Object -First 1
                                         [System.Windows.MessageBox]::Show(
                                             $applyError,
-                                            "WinUtil",
+                                            "Essentials",
                                             [System.Windows.MessageBoxButton]::OK,
                                             [System.Windows.MessageBoxImage]::Warning
                                         ) | Out-Null
@@ -421,6 +421,7 @@ function Invoke-WPFUIElements {
                         $button.HorizontalAlignment = "Left"
                         $button.SetResourceReference([Windows.Controls.Control]::MarginProperty, "ButtonMargin")
                         $button.SetResourceReference([Windows.Controls.Control]::FontSizeProperty, "ButtonFontSize")
+                        $button.ToolTip = $entryInfo.Description
                         if ($entryInfo.ButtonWidth) {
                             $baseWidth = [int]$entryInfo.ButtonWidth
                             $button.Width = [math]::Max($baseWidth, 350)

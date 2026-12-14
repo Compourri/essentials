@@ -57,10 +57,11 @@ WinUtil is a Windows PowerShell utility with a WPF interface. The repository is 
 2. Append every file under `functions/` recursively.
 3. Convert each `config/*.json` file into embedded `$sync.configs` objects.
 4. Special-case `config/applications.json` so keys receive the `WPFInstall` prefix in compiled config.
-5. Embed `xaml/inputXML.xaml` into `$inputXML`.
-6. Embed `tools/autounattend.xml` into `$WinUtilAutounattendXml`.
-7. Append `scripts/main.ps1`.
-8. Write the result to root `winutil.ps1`.
+5. Embed every `config/icons/*.png` as base64 in `$sync.configs.icons`, keyed by the app key without its prefix. Apps without an icon fall back to their website favicon.
+6. Embed `xaml/inputXML.xaml` into `$inputXML`.
+7. Embed `tools/autounattend.xml` into `$WinUtilAutounattendXml`.
+8. Append `scripts/main.ps1`.
+9. Write the result to root `winutil.ps1`.
 
 Because the final script is concatenated, code cannot rely on runtime module imports or source-relative dot-sourcing unless the compiled script will also contain the required code/data.
 
@@ -83,6 +84,7 @@ Because the final script is concatenated, code cannot rely on runtime module imp
 - Config files must remain valid JSON and compile cleanly through `ConvertFrom-Json`.
 - `config/dns.json` opts unfiltered providers into Fastest selection with `BenchmarkEligible: true`; missing or false values exclude a provider from the TCP latency benchmark.
 - `config/applications.json` defines installable applications; each entry includes the fields expected by tests and UI code, such as package manager IDs, category, display content, description, and link.
+- `config/icons/<app>.png` holds an optional 48x48 PNG per application key, embedded as base64 into `$sync.configs.icons`; an app without an icon falls back to its website favicon.
 - `config/tweaks.json` defines Windows tweaks; registry and service changes include original values or original states when applicable so undo workflows can restore user systems.
 - Preset and navigation files reference valid config keys. Renaming a config key requires updating all presets, UI references, docs, and code paths together.
 

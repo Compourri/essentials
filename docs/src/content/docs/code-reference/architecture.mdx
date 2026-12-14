@@ -40,7 +40,7 @@ Essentials is a PowerShell-based Windows utility with a WPF (Windows Presentatio
 ### Directory Layout
 
 ```
-winutil/
+essentials/
 ├── Compile.ps1                 # Build script that combines all files
 ├── winutil.ps1                 # Compiled output (generated)
 ├── scripts/
@@ -56,6 +56,7 @@ winutil/
 │   │   └── ...
 ├── config/                    # JSON configuration files
 │   ├── applications.json      # Application definitions
+│   ├── icons/                 # Bundled 48x48 app icons, embedded at compile time
 │   ├── tweaks.json           # Tweak definitions
 │   ├── feature.json          # Windows feature definitions
 │   └── preset.json           # Preset configurations
@@ -510,11 +511,12 @@ Write-WinUtilLog -Level "ERROR" -Component "Install" -Message "winget install fa
 ```
 
 Structured entries go to the `%LocalAppData%\winutil\logs\essentials_<timestamp>.log`
-session file via a mutex-serialized silent append, while console output is captured by
-`Start-Transcript` to a separate `essentials_<timestamp>_transcript.log`. The files stay
-separate because the transcript locks its file exclusively. INFO entries stay out of the
-terminal to keep the CLI a clean console record; WARN and ERROR still echo through the
-host so they are visible and captured by the transcript.
+session file through one shared writer held open for the run, so entries from the interface
+thread, job workers and stream collection all land in the same file in order and the file
+stays readable while Essentials is running. INFO entries stay out of the terminal to keep the
+CLI a clean console record; WARN and ERROR echo through the host, and DEBUG echoes only when
+`ESSENTIALS_DEBUG` is set. Console-only output (banners, progress) goes through
+`Write-WinUtilHost`, which keeps it out of the information stream so it is not logged twice.
 
 ## Configuration Loading
 

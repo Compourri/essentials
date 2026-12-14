@@ -2,19 +2,19 @@ function Invoke-WPFExportEnvironmentReport {
     <#
     .SYNOPSIS
         Exports an allowlisted, read-only environment report as JSON, with an optional bundle of
-        recent WinUtil logs.
+        recent Essentials logs.
     #>
 
     try {
         $includeLogs = (Show-WinUtilMessage `
-            -Message "Also include the last 7 days of WinUtil logs? The companion file contains raw logs and may include local paths, commands, and error details. Review it before sharing." `
+            -Message "Also include the last 7 days of Essentials logs? The companion file contains raw logs and may include local paths, commands, and error details. Review it before sharing." `
             -Title "Environment Report" -Button "YesNo" -Icon "Question") -eq "Yes"
 
         Add-Type -AssemblyName System.Windows.Forms
         $dialog = [System.Windows.Forms.SaveFileDialog]::new()
         $dialog.Title = "Export Environment Report"
         $dialog.Filter = "JSON files (*.json)|*.json"
-        $dialog.FileName = "WinUtilEnvironmentReport_$(Get-Date -Format 'yyyyMMdd').json"
+        $dialog.FileName = "EssentialsEnvironmentReport_$(Get-Date -Format 'yyyyMMdd').json"
         $dialog.InitialDirectory = [Environment]::GetFolderPath("Desktop")
 
         if ($dialog.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) {
@@ -57,7 +57,7 @@ function Invoke-WPFExportEnvironmentReport {
             $json = $report | ConvertTo-Json -Depth 6
 
             if ($IncludeLogs) {
-                Step-WinUtilJob -Status "Collecting recent WinUtil logs" -Percent 60
+                Step-WinUtilJob -Status "Collecting recent Essentials logs" -Percent 60
                 $logs = Get-WinUtilRecentLogs
             }
 

@@ -204,12 +204,14 @@ Describe "Install-WinUtilAPPX" {
         Should -Invoke -CommandName Install-WinUtilProgramWinget -Times 1 -Exactly
     }
 
-    It "throws after logging an error when neither install method is available" {
+    It "reports a failed result after logging an error when neither install method is available" {
         Mock powershell.exe { $global:LASTEXITCODE = 0 }
 
-        { Install-WinUtilAPPX -Name "Example.Package" } |
-            Should -Throw "Unable to install Example.Package because no local manifest or Microsoft Store ID is available."
+        $result = Install-WinUtilAPPX -Name "Example.Package"
 
+        $result.Outcome | Should -Be "Failed"
+        $result.Package | Should -Be "Example.Package"
+        $result.Manager | Should -Be "appx"
         Should -Invoke -CommandName Install-WinUtilProgramWinget -Times 0 -Exactly
         Should -Invoke -CommandName Write-WinUtilLog -Times 1 -Exactly -ParameterFilter {
             $Level -eq "ERROR" -and
