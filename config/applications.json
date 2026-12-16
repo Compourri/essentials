@@ -2321,6 +2321,15 @@
         "link": "https://www.winamp.com/",
         "winget": "Winamp.Winamp"
     },
+    "windirstat": {
+        "category": "Utilities",
+        "choco": "windirstat",
+        "content": "WinDirStat",
+        "description": "WinDirStat is a disk usage statistics viewer and cleanup tool for Windows.",
+        "link": "https://windirstat.net/",
+        "winget": "WinDirStat.WinDirStat",
+        "foss": true
+    },
     "windowsfirewallcontrol": {
         "category": "Security",
         "choco": "windowsfirewallcontrol",
@@ -2658,7 +2667,7 @@
         "choco": "na",
         "content": "BlurAutoClicker",
         "description": "An Auto-clicker with a few advanced features and generally better performance than popular alternatives.",
-        "link": "https://blur009.vercel.app/projects/blur-autoclicker/",
+        "link": "https://autoclicker.blur009.com/",
         "winget": "Blur009.BlurAutoClicker",
         "foss": true
     },

@@ -46,6 +46,8 @@ function New-WinUtilFossBadge {
     $badge = New-Object Windows.Controls.Viewbox
     $badge.Width = $Size
     $badge.Height = $Size
+    # The artwork is scaled by the Viewbox, so rounding its own layout at fractional DPI clips it
+    $badge.UseLayoutRounding = $false
     $badge.Child = $artwork
     $badge.ToolTip = "Free and Open Source Software"
 

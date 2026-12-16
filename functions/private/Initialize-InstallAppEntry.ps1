@@ -118,12 +118,13 @@ function Initialize-InstallAppEntry {
         $entryLayout = New-Object Windows.Controls.Grid
         [void]$entryLayout.Children.Add($checkBox)
 
-        # Mark FOSS apps with a corner badge, bled into the border padding so it sits on the edge
+        # Keep the corner badge inside the card's layout bounds to avoid clipping.
+        # The Viewbox scales the artwork, so leave its own dimensions unrounded at fractional DPI.
         if ($app.foss -eq $true) {
             $fossBadge = New-WinUtilFossBadge
             $fossBadge.HorizontalAlignment = "Right"
             $fossBadge.VerticalAlignment = "Top"
-            $fossBadge.Margin = New-Object Windows.Thickness(0, -4, -6, 0)
+            $fossBadge.Margin = New-Object Windows.Thickness(0, 1, 1, 0)
 
             [void]$entryLayout.Children.Add($fossBadge)
         }

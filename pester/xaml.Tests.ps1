@@ -457,6 +457,8 @@ Describe "XAML and sync wiring" {
             "IsLocalCompile",
             "winutildir",
             "logPath",
+            "LogWriter",
+            "LogWriterPath",
             "transcriptPath",
             "ActiveJob",
             "ActiveJobToken",
