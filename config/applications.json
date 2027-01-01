@@ -237,7 +237,7 @@
         "category": "Games",
         "choco": "cemu",
         "content": "Cemu",
-        "description": "Cemu is a highly experimental software to emulate Wii U applications on PC.",
+        "description": "Wii U emulator for playing Wii U games on your PC. You need to supply your own games.",
         "link": "https://cemu.info/",
         "winget": "Cemu.Cemu",
         "foss": true
@@ -763,7 +763,7 @@
         "category": "Games",
         "choco": "nvidia-geforce-now",
         "content": "GeForce NOW",
-        "description": "GeForce NOW is a cloud gaming service that allows you to play high-quality PC games on your device.",
+        "description": "Stream PC games from the cloud instead of running them on your own PC. In South Africa it is only offered through rain, and there may be a waiting list.",
         "link": "https://www.nvidia.com/en-us/geforce-now/",
         "winget": "Nvidia.GeForceNow"
     },
@@ -796,7 +796,7 @@
     },
     "gog": {
         "category": "Games",
-        "choco": "goggalaxy",
+        "choco": "na",
         "content": "GOG Galaxy",
         "description": "GOG Galaxy is a gaming client that offers DRM-free games, additional content, and more.",
         "link": "https://www.gog.com/galaxy",
@@ -933,7 +933,7 @@
     },
     "itch": {
         "category": "Games",
-        "choco": "itch",
+        "choco": "na",
         "content": "Itch.io",
         "description": "Itch.io is a digital distribution platform for indie games and creative projects.",
         "link": "https://itch.io/",
@@ -1158,6 +1158,15 @@
         "link": "https://www.microsoft.com/en-us/microsoft-365/download-office",
         "winget": "Microsoft.Office"
     },
+    "minecraft": {
+        "category": "Games",
+        "choco": "na",
+        "content": "Minecraft Launcher",
+        "description": "Official launcher for Minecraft. You need to own the game to play.",
+        "link": "https://www.minecraft.net/en-us/download",
+        "winget": "Mojang.MinecraftLauncher",
+        "foss": false
+    },
     "minitoolpartitionwizard": {
         "category": "Utilities",
         "choco": "partitionwizard",
@@ -1180,7 +1189,7 @@
         "category": "Games",
         "choco": "moonlight-qt",
         "content": "Moonlight",
-        "description": "Moonlight/GameStream Client allows you to stream PC games to other devices over your local network.",
+        "description": "Play games streamed from your gaming PC on another device. The gaming PC needs Sunshine installed.",
         "link": "https://moonlight-stream.org/",
         "winget": "MoonlightGameStreamingProject.Moonlight",
         "foss": true
@@ -1498,6 +1507,15 @@
         "winget": "Oracle.VirtualBox",
         "foss": true
     },
+    "nvidiaapp": {
+        "category": "Utilities",
+        "choco": "nvidia-app",
+        "content": "NVIDIA App",
+        "description": "Keeps NVIDIA graphics drivers up to date, with game settings and screen recording. Only for PCs with an NVIDIA graphics card.",
+        "link": "https://www.nvidia.com/en-us/software/nvidia-app/",
+        "winget": "msstore:XP8CLZL93F5Z4P",
+        "foss": false
+    },
     "PaleMoon": {
         "category": "Browsers",
         "choco": "paleMoon",
@@ -1632,6 +1650,15 @@
         "winget": "Microsoft.PowerToys",
         "foss": true
     },
+    "ppsspp": {
+        "category": "Games",
+        "choco": "ppsspp",
+        "content": "PPSSPP",
+        "description": "PSP emulator for playing PSP games on your PC. You need to supply your own games. Installs without a Start menu shortcut.",
+        "link": "https://www.ppsspp.org/",
+        "winget": "PPSSPPTeam.PPSSPP",
+        "foss": true
+    },
     "prismlauncher": {
         "category": "Games",
         "choco": "prismlauncher",
@@ -1728,6 +1755,15 @@
         "link": "https://www.revouninstaller.com/",
         "winget": "RevoUninstaller.RevoUninstaller"
     },
+    "rockstar": {
+        "category": "Games",
+        "choco": "rockstar-launcher",
+        "content": "Rockstar Games Launcher",
+        "description": "Launcher for Rockstar games such as Grand Theft Auto and Red Dead Redemption.",
+        "link": "https://socialclub.rockstargames.com/rockstar-games-launcher",
+        "winget": "RockstarGames.Launcher",
+        "foss": false
+    },
     "rufus": {
         "category": "Utilities",
         "choco": "rufus",
@@ -1777,7 +1813,7 @@
         "category": "Games",
         "choco": "sidequest",
         "content": "SideQuestVR",
-        "description": "SideQuestVR is a community-driven platform that enables users to discover, install, and manage virtual reality content on Oculus Quest devices.",
+        "description": "Find and install extra games and apps on Meta Quest VR headsets.",
         "link": "https://sidequestvr.com/",
         "winget": "SideQuestVR.SideQuest"
     },
@@ -1885,9 +1921,9 @@
     },
     "sunshine": {
         "category": "Games",
-        "choco": "sunshine",
+        "choco": "na",
         "content": "Sunshine",
-        "description": "Sunshine is a GameStream server that allows you to remotely play PC games on Android devices, offering low-latency streaming.",
+        "description": "Install this on your gaming PC to stream its games to your other devices. Use Moonlight on the device you want to play on.",
         "link": "https://github.com/LizardByte/Sunshine",
         "winget": "LizardByte.Sunshine",
         "foss": true
@@ -1930,7 +1966,7 @@
         "category": "Games",
         "choco": "tcno-acc-switcher",
         "content": "TCNO Account Switcher",
-        "description": "A Super-fast account switcher for Steam, Battle.net, Epic Games, Origin, Riot, Ubisoft and many others!",
+        "description": "Switch quickly between accounts on Steam, Battle.net, Epic Games, EA, Riot, Ubisoft, and more.",
         "link": "https://github.com/TCNOco/TcNo-Acc-Switcher",
         "winget": "TechNobo.TcNoAccountSwitcher.Beta",
         "foss": true
@@ -2081,6 +2117,15 @@
         "link": "https://upscayl.org/download",
         "winget": "Upscayl.Upscayl",
         "foss": true
+    },
+    "valorant": {
+        "category": "Games",
+        "choco": "na",
+        "content": "VALORANT",
+        "description": "Free 5v5 tactical shooter from Riot Games. Installs the Europe version, which includes the Cape Town servers.",
+        "link": "https://playvalorant.com/",
+        "winget": "RiotGames.Valorant.EU",
+        "foss": false
     },
     "vc2015_32": {
         "category": "Microsoft",
@@ -2299,24 +2344,6 @@
         "description": "Xtreme Download Manager is an advanced download manager with support for various protocols and browsers.*Browser integration deprecated by google store. No official release.*",
         "link": "https://xtremedownloadmanager.com/",
         "winget": "subhra74.XtremeDownloadManager",
-        "foss": true
-    },
-    "xemu": {
-        "category": "Games",
-        "choco": "na",
-        "content": "XEMU",
-        "description": "XEMU is an open-source Xbox emulator that allows you to play Xbox games on your PC, aiming for accuracy and compatibility.",
-        "link": "https://xemu.app/",
-        "winget": "xemu-project.xemu",
-        "foss": true
-    },
-    "xenia": {
-        "category": "Games",
-        "choco": "na",
-        "content": "Xenia Canary",
-        "description": "Xenia is an open-source Xbox 360 emulator that allows you to play Xbox 360 games on your PC, aiming for high performance and compatibility.",
-        "link": "https://github.com/xenia-canary/xenia-canary",
-        "winget": "Xenia.XeniaCanary",
         "foss": true
     },
     "xnview": {
@@ -2623,7 +2650,7 @@
     },
     "parsec": {
         "category": "Games",
-        "choco": "parsec",
+        "choco": "na",
         "content": "Parsec",
         "description": "Parsec is a low-latency, high-quality remote desktop sharing application for collaborating and gaming across devices.",
         "link": "https://parsec.app/",
