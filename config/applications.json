@@ -129,15 +129,6 @@
         "winget": "AutoHotkey.AutoHotkey",
         "foss": true
     },
-    "barrier": {
-        "category": "Utilities",
-        "choco": "barrier",
-        "content": "Barrier",
-        "description": "Barrier is an open-source software KVM (keyboard, video, and mouseswitch). It allows users to control multiple computers with a single keyboard and mouse, even if they have different operating systems.",
-        "link": "https://github.com/debauchee/barrier",
-        "winget": "DebaucheeOpenSourceGroup.Barrier",
-        "foss": true
-    },
     "battlenet": {
         "category": "Games",
         "choco": "na",
@@ -258,15 +249,6 @@
         "description": "Frametimes capture and analysis tool based on Intel's PresentMon. Overlay provided by Rivatuner Statistics Server.",
         "link": "https://www.capframex.com/",
         "winget": "CXWorld.CapFrameX",
-        "foss": true
-    },
-    "carnac": {
-        "category": "Utilities",
-        "choco": "carnac",
-        "content": "Carnac",
-        "description": "Carnac is a keystroke visualizer for Windows. It displays keystrokes in an overlay, making it useful for presentations, tutorials, and live demonstrations.",
-        "link": "https://carnackeys.com/",
-        "winget": "code52.Carnac",
         "foss": true
     },
     "cemu": {
@@ -469,38 +451,6 @@
         "winget": "Ditto.Ditto",
         "foss": true
     },
-    "dotnet3": {
-        "category": "Microsoft",
-        "choco": "dotnetcore3-desktop-runtime",
-        "content": ".NET Desktop Runtime 3.1",
-        "description": ".NET Desktop Runtime 3.1 is a runtime environment required for running applications developed with .NET Core 3.1.",
-        "link": "https://dotnet.microsoft.com/download/dotnet/3.1",
-        "winget": "Microsoft.DotNet.DesktopRuntime.3_1"
-    },
-    "dotnet5": {
-        "category": "Microsoft",
-        "choco": "dotnet-5.0-runtime",
-        "content": ".NET Desktop Runtime 5",
-        "description": ".NET Desktop Runtime 5 is a runtime environment required for running applications developed with .NET 5.",
-        "link": "https://dotnet.microsoft.com/download/dotnet/5.0",
-        "winget": "Microsoft.DotNet.DesktopRuntime.5"
-    },
-    "dotnet6": {
-        "category": "Microsoft",
-        "choco": "dotnet-6.0-runtime",
-        "content": ".NET Desktop Runtime 6",
-        "description": ".NET Desktop Runtime 6 is a runtime environment required for running applications developed with .NET 6.",
-        "link": "https://dotnet.microsoft.com/download/dotnet/6.0",
-        "winget": "Microsoft.DotNet.DesktopRuntime.6"
-    },
-    "dotnet7": {
-        "category": "Microsoft",
-        "choco": "dotnet-7.0-runtime",
-        "content": ".NET Desktop Runtime 7",
-        "description": ".NET Desktop Runtime 7 is a runtime environment required for running applications developed with .NET 7.",
-        "link": "https://dotnet.microsoft.com/download/dotnet/7.0",
-        "winget": "Microsoft.DotNet.DesktopRuntime.7"
-    },
     "dotnet8": {
         "category": "Microsoft",
         "choco": "dotnet-8.0-runtime",
@@ -608,15 +558,6 @@
         "description": "Element is a glossy client for Matrix, the decentralized communication protocol. It provides secure messaging, voice, and video calls with end-to-end encryption.",
         "link": "https://element.io/",
         "winget": "Element.Element",
-        "foss": true
-    },
-    "emulationstation": {
-        "category": "Games",
-        "choco": "emulationstation",
-        "content": "Emulation Station",
-        "description": "Emulation Station is a graphical and themeable emulator front-end that allows you to access all your favorite games in one place.",
-        "link": "https://emulationstation.org/",
-        "winget": "na",
         "foss": true
     },
     "entauth": {
@@ -958,15 +899,6 @@
         "winget": "HeroicGamesLauncher.HeroicGamesLauncher",
         "foss": true
     },
-    "hexchat": {
-        "category": "Communications",
-        "choco": "hexchat",
-        "content": "Hexchat",
-        "description": "HexChat is a free, open-source IRC (Internet Relay Chat) client with a graphical interface for easy communication.",
-        "link": "https://hexchat.github.io/",
-        "winget": "HexChat.HexChat",
-        "foss": true
-    },
     "hexeditor": {
         "category": "Utilities",
         "choco": "HxD",
@@ -1086,15 +1018,6 @@
         "description": "enables PC game controllers to emulate the keyboard and mouse input",
         "link": "https://joytokey.net/en/",
         "winget": "JTKsoftware.JoyToKey"
-    },
-    "jpegview": {
-        "category": "Multimedia",
-        "choco": "jpegview",
-        "content": "JPEG View",
-        "description": "JPEGView is a lean, fast and highly configurable viewer/editor for JPEG, BMP, PNG, WEBP, TGA, GIF, JXL, HEIC, HEIF, AVIF and TIFF images with a minimal GUI",
-        "link": "https://github.com/sylikc/jpegview",
-        "winget": "sylikc.JPEGView",
-        "foss": true
     },
     "kdeconnect": {
         "category": "Smartphone",
@@ -1261,15 +1184,6 @@
         "description": "Boost your productivity and send better email with Mailspring, the best mail client for Mac, Linux, and Windows",
         "link": "https://www.getmailspring.com/",
         "winget": "Foundry376.Mailspring",
-        "foss": true
-    },
-    "microsoft-aishell": {
-        "category": "AI",
-        "choco": "na",
-        "content": "Microsoft AI Shell",
-        "description": "CLI shell that connects to AI assistance providers ('agents') for command-line productivity; distributed via WinGet.",
-        "link": "https://github.com/PowerShell/AIShell",
-        "winget": "Microsoft.AIShell",
         "foss": true
     },
     "Microsoft365": {
@@ -1848,15 +1762,6 @@
         "description": "Rufus is a utility that helps format and create bootable USB drives, such as USB keys or pen drives.",
         "link": "https://rufus.ie/",
         "winget": "Rufus.Rufus",
-        "foss": true
-    },
-    "sagethumbs": {
-        "category": "Utilities",
-        "choco": "sagethumbs",
-        "content": "SageThumbs",
-        "description": "Provides support for thumbnails in Explorer with more formats.",
-        "link": "https://sagethumbs.en.lo4d.com/windows",
-        "winget": "CherubicSoftware.SageThumbs",
         "foss": true
     },
     "sdio": {
@@ -2751,15 +2656,6 @@
         "link": "https://learn.microsoft.com/sysinternals/downloads/process-explorer",
         "winget": "Microsoft.Sysinternals.ProcessExplorer",
         "foss": false
-    },
-    "OFGB": {
-        "category": "Utilities",
-        "choco": "ofgb",
-        "content": "OFGB (Oh Frick Go Back)",
-        "description": "GUI Tool to remove ads from various places around Windows 11",
-        "link": "https://github.com/xM4ddy/OFGB",
-        "winget": "xM4ddy.OFGB",
-        "foss": true
     },
     "dismtools": {
         "category": "Utilities",
