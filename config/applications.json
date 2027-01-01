@@ -259,15 +259,6 @@
         "link": "https://www.google.com/chrome/",
         "winget": "Google.Chrome"
     },
-    "chromium": {
-        "category": "Browsers",
-        "choco": "chromium",
-        "content": "Chromium",
-        "description": "Chromium is the open-source project that serves as the foundation for various web browsers, including Chrome.",
-        "link": "https://github.com/Hibbiki/chromium-win64",
-        "winget": "Hibbiki.Chromium",
-        "foss": true
-    },
     "Cinebench": {
         "category": "Benchmarking",
         "choco": "na",
@@ -611,15 +602,6 @@
         "winget": "szTheory.exifcleaner",
         "foss": true
     },
-    "falkon": {
-        "category": "Browsers",
-        "choco": "falkon",
-        "content": "Falkon",
-        "description": "Falkon is a lightweight and fast web browser with a focus on user privacy and efficiency.",
-        "link": "https://www.falkon.org/",
-        "winget": "KDE.Falkon",
-        "foss": true
-    },
     "fancontrol": {
         "category": "Utilities",
         "choco": "na",
@@ -686,7 +668,7 @@
         "category": "Browsers",
         "choco": "FirefoxESR",
         "content": "Firefox ESR",
-        "description": "Mozilla Firefox is an open-source web browser known for its customization options, privacy features, and extensions. Firefox ESR (Extended Support Release) receives major updates every 42 weeks with minor updates such as crash fixes, security fixes and policy updates as needed, but at least every four weeks.",
+        "description": "Firefox Extended Support Release, meant for organisations and people who want fewer changes. Gets regular security fixes, with major updates about once a year.",
         "link": "https://www.mozilla.org/en-US/firefox/enterprise/",
         "winget": "Mozilla.Firefox.ESR",
         "foss": true
@@ -1473,6 +1455,24 @@
         "winget": "Open-Shell.Open-Shell-Menu",
         "foss": true
     },
+    "opera": {
+        "category": "Browsers",
+        "choco": "opera",
+        "content": "Opera",
+        "description": "Chromium-based browser with a free built-in VPN, ad blocker, and sidebar for messaging apps.",
+        "link": "https://www.opera.com/",
+        "winget": "Opera.Opera",
+        "foss": false
+    },
+    "operagx": {
+        "category": "Browsers",
+        "choco": "opera-gx",
+        "content": "Opera GX",
+        "description": "Opera browser for gamers, with limits for CPU, memory, and network use plus custom themes.",
+        "link": "https://www.opera.com/gx",
+        "winget": "msstore:XPDBZ4MPRKNN30",
+        "foss": false
+    },
     "orcaslicer": {
         "category": "Multimedia",
         "choco": "orcaslicer",
@@ -1999,7 +1999,7 @@
         "category": "Browsers",
         "choco": "na",
         "content": "Thorium",
-        "description": "Browser built for speed over vanilla chromium. It is built with AVX2 optimizations and is the fastest browser on the market.",
+        "description": "Chromium-based browser tuned for speed. Needs a processor with AVX2, which some older and budget PCs do not have.",
         "link": "https://thorium.rocks/",
         "winget": "Alex313031.Thorium.AVX2",
         "foss": true
@@ -2080,15 +2080,6 @@
         "description": "UltraVNC is a powerful, easy to use and free - remote pc access software - that can display the screen of another computer (via internet or network) on your own screen. The program allows you to use your mouse and keyboard to control the other PC remotely. It means that you can work on a remote computer, as if you were sitting in front of it, right from your current location.",
         "link": "https://uvnc.com/",
         "winget": "uvncbvba.UltraVNC",
-        "foss": true
-    },
-    "ungoogled": {
-        "category": "Browsers",
-        "choco": "ungoogled-chromium",
-        "content": "Ungoogled Chromium",
-        "description": "Ungoogled Chromium is a version of Chromium without Google's integration for enhanced privacy and control.",
-        "link": "https://github.com/Eloston/ungoogled-chromium",
-        "winget": "eloston.ungoogled-chromium",
         "foss": true
     },
     "uad": {
