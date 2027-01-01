@@ -25,14 +25,6 @@
         "link": "https://www.adobe.com/acrobat/pdf-reader.html",
         "winget": "Adobe.Acrobat.Reader.64-bit"
     },
-    "advancedip": {
-        "category": "Security",
-        "choco": "advanced-ip-scanner",
-        "content": "Advanced IP Scanner",
-        "description": "Advanced IP Scanner is a fast and easy-to-use network scanner. It is designed to analyze LAN networks and provides information about connected devices.",
-        "link": "https://www.advanced-ip-scanner.com/",
-        "winget": "Famatech.AdvancedIPScanner"
-    },
     "affine": {
         "category": "Office",
         "choco": "na",
@@ -599,7 +591,7 @@
         "choco": "na",
         "content": "ESET AV Remover",
         "description": "Removes almost any antivirus software installed on your system so a new security product can be installed cleanly.",
-        "link": "https://www.eset.com/int/support/av-rem",
+        "link": "https://support.eset.com/en/kb3527",
         "winget": "ESET.AVRemover"
     },
     "everything": {
@@ -1120,7 +1112,7 @@
         "category": "Security",
         "choco": "malwarebytes",
         "content": "Malwarebytes",
-        "description": "Malwarebytes is an anti-malware software that provides real-time protection against threats.",
+        "description": "Malwarebytes finds and removes malware. Real-time protection is a 14-day trial; after that, the free version only scans when you ask it to.",
         "link": "https://www.malwarebytes.com/",
         "winget": "Malwarebytes.Malwarebytes"
     },
@@ -1224,8 +1216,8 @@
         "category": "Security",
         "choco": "mullvad-app",
         "content": "Mullvad VPN",
-        "description": "This is the VPN client software for the Mullvad VPN service.",
-        "link": "https://github.com/mullvad/mullvadvpn-app",
+        "description": "VPN app for the Mullvad VPN service. Requires a paid Mullvad account.",
+        "link": "https://mullvad.net/",
         "winget": "MullvadVPN.MullvadVPN",
         "foss": true
     },
@@ -1262,15 +1254,6 @@
         "description": "NAPS2 is a document scanning application that simplifies the process of creating electronic documents.",
         "link": "https://www.naps2.com/",
         "winget": "Cyanfish.NAPS2",
-        "foss": true
-    },
-    "netbird": {
-        "category": "Security",
-        "choco": "netbird",
-        "content": "NetBird",
-        "description": "NetBird is a Open Source alternative comparable to TailScale that can be connected to a selfhosted Server.",
-        "link": "https://netbird.io/",
-        "winget": "Netbird.Netbird",
         "foss": true
     },
     "nextclouddesktop": {
@@ -1628,7 +1611,7 @@
     },
     "protonvpn": {
         "category": "Security",
-        "choco": "protonvpn",
+        "choco": "na",
         "content": "Proton VPN",
         "description": "We built ProtonVPN with extra security features to make it better at protecting your privacy than an ordinary VPN.",
         "link": "https://protonvpn.com/",
@@ -1777,7 +1760,7 @@
     },
     "simplewall": {
         "category": "Security",
-        "choco": "simplewall",
+        "choco": "na",
         "content": "Simplewall",
         "description": "Simplewall is a free and open-source firewall application for Windows. It allows users to control and manage the inbound and outbound network traffic of applications.",
         "link": "https://github.com/henrypp/simplewall",
@@ -2478,7 +2461,7 @@
         "choco": "warp",
         "winget": "Cloudflare.Warp",
         "description": "WARP is a freemium VPN service provided by Cloudflare. Includes usage of Cloudflare's DNS",
-        "content": "Cloudflare WARP",
+        "content": "Cloudflare One Client (WARP)",
         "link": "https://one.one.one.one",
         "foss": false
     },
@@ -2658,6 +2641,31 @@
         "description": "Anki is a free flashcard app that helps you remember what you study by showing each card just before you would forget it.",
         "link": "https://apps.ankiweb.net/",
         "winget": "Anki.Anki",
+        "foss": true
+    },
+    "bitdefender": {
+        "category": "Security",
+        "choco": "na",
+        "content": "Bitdefender Antivirus Free",
+        "description": "Free antivirus with real-time protection. Replaces Microsoft Defender while installed. Requires a Bitdefender account; choose Free, not the trial, during setup.",
+        "link": "https://www.bitdefender.com/en-us/consumer/free-antivirus",
+        "winget": "Bitdefender.Bitdefender"
+    },
+    "adwcleaner": {
+        "category": "Security",
+        "choco": "adwcleaner",
+        "content": "AdwCleaner",
+        "description": "AdwCleaner is a free tool from Malwarebytes that finds and removes adware, browser hijackers and unwanted programs.",
+        "link": "https://www.malwarebytes.com/adwcleaner",
+        "winget": "Malwarebytes.AdwCleaner"
+    },
+    "cryptomator": {
+        "category": "Security",
+        "choco": "cryptomator",
+        "content": "Cryptomator",
+        "description": "Cryptomator encrypts your files before they are uploaded to Google Drive, Dropbox, OneDrive or other cloud storage.",
+        "link": "https://cryptomator.org/",
+        "winget": "Cryptomator.Cryptomator",
         "foss": true
     },
     "solidcraft": {
