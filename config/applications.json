@@ -312,7 +312,7 @@
     },
     "CompactGUI": {
         "category": "Utilities",
-        "choco": "compactgui",
+        "choco": "na",
         "content": "Compact GUI",
         "description": "Transparently compress active games and programs using Windows 10/11 APIs",
         "link": "https://github.com/IridiumIO/CompactGUI",
@@ -329,7 +329,7 @@
     },
     "copyq": {
         "category": "Utilities",
-        "choco": "copyq",
+        "choco": "na",
         "content": "CopyQ",
         "description": "CopyQ is a clipboard manager with advanced features, allowing you to store, edit, and retrieve clipboard history.",
         "link": "https://copyq.readthedocs.io/",
@@ -579,7 +579,7 @@
     },
     "ESET": {
         "category": "Security",
-        "choco": "eset-internet-security",
+        "choco": "na",
         "content": "ESET Home Security",
         "description": "Antivirus, worry-free payments, and online privacy protection including anti-phishing and Wi-Fi protection.",
         "link": "https://www.eset.com/za/home/protection-plans/",
@@ -702,7 +702,7 @@
     },
     "flameshot": {
         "category": "Multimedia",
-        "choco": "flameshot",
+        "choco": "na",
         "content": "Flameshot",
         "description": "Flameshot is a powerful yet simple to use screenshot software, offering annotation and editing features.",
         "link": "https://flameshot.org/",
@@ -767,6 +767,15 @@
         "link": "https://www.fxsound.com/",
         "winget": "FxSound.FxSound",
         "foss": true
+    },
+    "geekbench": {
+        "category": "Benchmarking",
+        "choco": "geekbench7",
+        "content": "Geekbench 7",
+        "description": "Quick CPU and graphics benchmark with scores you can compare with other PCs, Macs, and phones.",
+        "link": "https://www.geekbench.com/",
+        "winget": "PrimateLabs.Geekbench.7",
+        "foss": false
     },
     "geforcenow": {
         "category": "Games",
@@ -1152,7 +1161,7 @@
     },
     "Mailspring": {
         "category": "Communications",
-        "choco": "mailspring",
+        "choco": "na",
         "content": "Mailspring",
         "description": "Boost your productivity and send better email with Mailspring, the best mail client for Mac, Linux, and Windows",
         "link": "https://www.getmailspring.com/",
@@ -1325,6 +1334,24 @@
         "winget": "Notepad++.Notepad++",
         "foss": true
     },
+    "notion": {
+        "category": "Office",
+        "choco": "notion",
+        "content": "Notion",
+        "description": "All-in-one workspace for notes, to-do lists, documents, and planning. Free plan available; an account is required.",
+        "link": "https://www.notion.com/desktop",
+        "winget": "Notion.Notion",
+        "foss": false
+    },
+    "novabench": {
+        "category": "Benchmarking",
+        "choco": "na",
+        "content": "Novabench",
+        "description": "Beginner-friendly benchmark that tests your whole PC in a few minutes and compares the result with other PCs.",
+        "link": "https://novabench.com/",
+        "winget": "NovabenchInc.Novabench",
+        "foss": false
+    },
     "nvclean": {
         "category": "Utilities",
         "choco": "na",
@@ -1395,7 +1422,7 @@
     },
     "OPAutoClicker": {
         "category": "Utilities",
-        "choco": "autoclicker",
+        "choco": "na",
         "content": "OPAutoClicker",
         "description": "A full-fledged autoclicker with two modes of autoclicking, at your dynamic cursor location or at a prespecified location.",
         "link": "https://www.opautoclicker.com",
@@ -1616,7 +1643,7 @@
     },
     "processlasso": {
         "category": "Utilities",
-        "choco": "plasso",
+        "choco": "na",
         "content": "Process Lasso",
         "description": "Process Lasso is a system optimization and automation tool that improves system responsiveness and stability by adjusting process priorities and CPU affinities.",
         "link": "https://bitsum.com/",
@@ -1668,7 +1695,7 @@
     },
     "qtox": {
         "category": "Communications",
-        "choco": "qtox",
+        "choco": "na",
         "content": "QTox",
         "description": "QTox is a free and open-source messaging app that prioritizes user privacy and security in its design.",
         "link": "https://qtox.github.io/",
@@ -1677,7 +1704,7 @@
     },
     "quicklook": {
         "category": "Utilities",
-        "choco": "quicklook",
+        "choco": "na",
         "content": "Quicklook",
         "description": "Bring macOS “Quick Look” feature to Windows",
         "link": "https://github.com/QL-Win/QuickLook",
@@ -1808,11 +1835,20 @@
     },
     "spacesniffer": {
         "category": "Utilities",
-        "choco": "spacesniffer",
+        "choco": "na",
         "content": "SpaceSniffer",
         "description": "A tool application that lets you understand how folders and files are structured on your disks",
         "link": "http://www.uderzo.it/main_products/space_sniffer/",
         "winget": "UderzoSoftware.SpaceSniffer"
+    },
+    "speedtest": {
+        "category": "Benchmarking",
+        "choco": "speedtest-by-ookla",
+        "content": "Speedtest by Ookla",
+        "description": "Tests your internet download speed, upload speed, and latency.",
+        "link": "https://www.speedtest.net/apps/windows",
+        "winget": "Ookla.Speedtest.Desktop",
+        "foss": false
     },
     "spice": {
         "category": "Utilities",
@@ -1905,7 +1941,7 @@
         "content": "TCNO Account Switcher",
         "description": "A Super-fast account switcher for Steam, Battle.net, Epic Games, Origin, Riot, Ubisoft and many others!",
         "link": "https://github.com/TCNOco/TcNo-Acc-Switcher",
-        "winget": "TechNobo.TcNoAccountSwitcher",
+        "winget": "TechNobo.TcNoAccountSwitcher.Beta",
         "foss": true
     },
     "teams": {
@@ -2126,7 +2162,7 @@
     },
     "voicemeeter": {
         "category": "Multimedia",
-        "choco": "voicemeeter",
+        "choco": "na",
         "content": "Voicemeeter",
         "description": "Voicemeeter is a virtual audio mixer that allows you to manage and enhance audio streams on your computer. It is commonly used for audio recording and streaming purposes.",
         "link": "https://voicemeeter.com/",
@@ -2134,7 +2170,7 @@
     },
     "VoicemeeterPotato": {
         "category": "Multimedia",
-        "choco": "voicemeeter-potato",
+        "choco": "na",
         "content": "Voicemeeter Potato",
         "description": "Voicemeeter Potato is the ultimate version of the Voicemeeter Audio Mixer Application endowed with Virtual Audio Device to mix and manage any audio sources from or to any audio devices or applications.",
         "link": "https://voicemeeter.com/",
@@ -2175,7 +2211,7 @@
     },
     "winamp": {
         "category": "Multimedia",
-        "choco": "winamp",
+        "choco": "na",
         "content": "Winamp",
         "description": "Winamp is a media player that supports a wide range of audio and video formats.",
         "link": "https://www.winamp.com/",
@@ -2249,6 +2285,15 @@
         "link": "https://www.wisecleaner.com/wise-program-uninstaller.html",
         "winget": "WiseCleaner.WiseProgramUninstaller"
     },
+    "wisprflow": {
+        "category": "AI",
+        "choco": "na",
+        "content": "Wispr Flow",
+        "description": "AI voice dictation that types what you say in any app and tidies up the text. Audio is processed online; an account is required.",
+        "link": "https://wisprflow.ai/",
+        "winget": "WisprFlow.WisprFlow",
+        "foss": false
+    },
     "wizfile": {
         "category": "Utilities",
         "choco": "na",
@@ -2320,7 +2365,7 @@
     },
     "zim": {
         "category": "Office",
-        "choco": "zim",
+        "choco": "na",
         "content": "Zim Desktop Wiki",
         "description": "Zim Desktop Wiki is a graphical text editor used to maintain a collection of wiki pages.",
         "link": "https://zim-wiki.org/",
@@ -2360,6 +2405,15 @@
         "link": "https://www.zotero.org/",
         "winget": "DigitalScholar.Zotero",
         "foss": true
+    },
+    "canva": {
+        "category": "Multimedia",
+        "choco": "canva",
+        "content": "Canva",
+        "description": "Easy design tool for social media posts, posters, presentations, and videos, with ready-made templates. Free plan available; an account is required.",
+        "link": "https://www.canva.com/download/windows/",
+        "winget": "Canva.Canva",
+        "foss": false
     },
     "Canva.Affinity": {
         "category": "Multimedia",
@@ -2452,7 +2506,7 @@
     },
     "viber": {
         "category": "Communications",
-        "choco": "viber",
+        "choco": "na",
         "content": "Viber",
         "description": "Viber is a free messaging and calling app with features like group chats, video calls, and more.",
         "link": "https://www.viber.com/",
