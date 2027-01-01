@@ -356,7 +356,7 @@ Describe "Collected runspace output" {
 
     It "logs redirected warnings and non-terminating errors" {
         Mock Write-WinUtilErrorRecord { }
-        $records = @(& { Write-Warning "careful"; Write-Error "broken" } 2>&1 3>&1)
+        $records = @(& { Write-Warning "careful"; Write-Error "broken" -ErrorAction Continue } 2>&1 3>&1)
 
         foreach ($record in $records) {
             Write-WinUtilStreamRecord -Record $record -Component "Job"
