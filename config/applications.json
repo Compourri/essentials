@@ -246,7 +246,7 @@
         "category": "AI",
         "choco": "na",
         "content": "ChatGPT",
-        "description": "ChatGPT desktop app provides direct access to OpenAI's conversational AI assistant for writing, analysis, and productivity tasks.",
+        "description": "OpenAI's AI assistant for everyday questions, writing, and longer tasks. Includes the Codex coding agent.",
         "link": "https://openai.com/chatgpt/desktop/",
         "winget": "OpenAI.ChatGPT",
         "foss": false
@@ -280,7 +280,7 @@
         "category": "AI",
         "choco": "claude",
         "content": "Claude",
-        "description": "Claude is a desktop application that helps you focus on your work. It's designed to be fast, focused, and to help you get more done.",
+        "description": "Claude Desktop, Anthropic's AI assistant for questions, writing, and analysis. Includes Cowork and Claude Code, which need a paid plan.",
         "link": "https://claude.com/download",
         "winget": "Anthropic.Claude",
         "foss": false
@@ -861,6 +861,15 @@
         "description": "The Chromium-based web browser made for people, with love. Best privacy by default, unbiased ad-blocking, no bloat and no noise.",
         "link": "https://helium.computer",
         "winget": "ImputNet.Helium",
+        "foss": true
+    },
+    "hermesagent": {
+        "category": "AI",
+        "choco": "na",
+        "content": "Hermes Agent",
+        "description": "Official desktop app for Hermes Agent by Nous Research, an open-source AI agent with memory and skills that can use tools and act on your PC. Requires Windows 11 22H2 or later.",
+        "link": "https://hermes-agent.nousresearch.com/desktop",
+        "winget": "msstore:9PMXK8CZC7KR",
         "foss": true
     },
     "heroiclauncher": {
