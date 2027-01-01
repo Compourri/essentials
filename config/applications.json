@@ -638,6 +638,15 @@
         "winget": "Rem0o.FanControl",
         "foss": true
     },
+    "ffmpeg": {
+        "category": "Multimedia",
+        "choco": "ffmpeg-full",
+        "content": "FFmpeg",
+        "description": "FFmpeg is a powerful multimedia processing tool that enables users to convert, edit, and stream audio and video files with a vast range of codecs and formats. | Note: FFmpeg can not be uninstalled using winget.",
+        "link": "https://ffmpeg.org/",
+        "winget": "Gyan.FFmpeg",
+        "foss": true
+    },
     "fileconverter": {
         "category": "Utilities",
         "choco": "file-converter",
