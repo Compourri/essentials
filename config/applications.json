@@ -59,15 +59,6 @@
         "link": "https://www.aimp.ru/",
         "winget": "na"
     },
-    "alacritty": {
-        "category": "Utilities",
-        "choco": "alacritty",
-        "content": "Alacritty",
-        "description": "Alacritty is a fast, cross-platform, and GPU-accelerated terminal emulator. It is designed for performance and aims to be the fastest terminal emulator available.",
-        "link": "https://alacritty.org/",
-        "winget": "Alacritty.Alacritty",
-        "foss": true
-    },
     "AmbieWhiteNoise": {
         "category": "Utilities",
         "choco": "na",
@@ -475,6 +466,14 @@
         "link": "https://dotnet.microsoft.com/download/dotnet/10.0",
         "winget": "Microsoft.DotNet.DesktopRuntime.10"
     },
+    "dotnet11": {
+        "category": "Microsoft",
+        "choco": "dotnet-11.0-desktopruntime",
+        "content": ".NET Desktop Runtime 11",
+        "description": ".NET Desktop Runtime 11 is a runtime environment required for running applications developed with .NET 11.",
+        "link": "https://dotnet.microsoft.com/download/dotnet/11.0",
+        "winget": "Microsoft.DotNet.DesktopRuntime.11"
+    },
     "dmt": {
         "winget": "GNE.DualMonitorTools",
         "choco": "dual-monitor-tools",
@@ -542,14 +541,6 @@
         "description": "Microsoft Edge is a modern web browser built on Chromium, offering performance, security, and integration with Microsoft services.",
         "link": "https://www.microsoft.com/edge",
         "winget": "Microsoft.Edge"
-    },
-    "efibooteditor": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "EFI Boot Editor",
-        "description": "EFI Boot Editor is a tool for managing the EFI/UEFI boot entries on your system. It allows you to customize the boot configuration of your computer.",
-        "link": "https://www.easyuefi.com/",
-        "winget": "EFIBootEditor.EFIBootEditor"
     },
     "element": {
         "category": "Communications",
@@ -645,24 +636,6 @@
         "description": "Fan Control is a free and open-source software that allows the user to control his CPU, GPU and case fans using temperatures.",
         "link": "https://getfancontrol.com/",
         "winget": "Rem0o.FanControl",
-        "foss": true
-    },
-    "fastfetch": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "Fastfetch",
-        "description": "Fastfetch is a neofetch-like tool for fetching system information and displaying them in a pretty way",
-        "link": "https://github.com/fastfetch-cli/fastfetch/",
-        "winget": "Fastfetch-cli.Fastfetch",
-        "foss": true
-    },
-    "ffmpeg": {
-        "category": "Multimedia",
-        "choco": "ffmpeg-full",
-        "content": "FFmpeg",
-        "description": "FFmpeg is a powerful multimedia processing tool that enables users to convert, edit, and stream audio and video files with a vast range of codecs and formats. | Note: FFmpeg can not be uninstalled using winget.",
-        "link": "https://ffmpeg.org/",
-        "winget": "Gyan.FFmpeg",
         "foss": true
     },
     "fileconverter": {
@@ -1151,15 +1124,6 @@
         "winget": "Logseq.Logseq",
         "foss": true
     },
-    "magicwormhole": {
-        "category": "Utilities",
-        "choco": "magic-wormhole",
-        "content": "Magic Wormhole",
-        "description": "get things from one computer to another, safely",
-        "link": "https://github.com/magic-wormhole/magic-wormhole",
-        "winget": "magic-wormhole.magic-wormhole",
-        "foss": true
-    },
     "malwarebytes": {
         "category": "Security",
         "choco": "malwarebytes",
@@ -1589,15 +1553,6 @@
         "link": "https://www.plex.tv",
         "winget": "Plex.Plex"
     },
-    "policyplus": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "Policy Plus",
-        "description": "Local Group Policy Editor plus more, for all Windows editions.",
-        "link": "https://github.com/Fleex255/PolicyPlus",
-        "winget": "Fleex255.PolicyPlus",
-        "foss": true
-    },
     "Portmaster": {
         "category": "Security",
         "choco": "portmaster",
@@ -1605,15 +1560,6 @@
         "description": "Portmaster is a free and open-source application that puts you back in charge over all your computers network connections.",
         "link": "https://safing.io/",
         "winget": "Safing.Portmaster",
-        "foss": true
-    },
-    "posh": {
-        "category": "Utilities",
-        "choco": "oh-my-posh",
-        "content": "Oh My Posh",
-        "description": "Oh My Posh is a cross-platform prompt theme engine for any shell.",
-        "link": "https://ohmyposh.dev/",
-        "winget": "JanDeDobbeleer.OhMyPosh",
         "foss": true
     },
     "powerautomate": {
@@ -1934,15 +1880,6 @@
         "description": "SyncTrayzor is a Windows tray utility that bundles and wraps Syncthing, making it behave like a native application to easily manage and monitor file synchronization.",
         "link": "https://github.com/GermanCoding/SyncTrayzor",
         "winget": "GermanCoding.SyncTrayzor",
-        "foss": true
-    },
-    "tabby": {
-        "category": "Utilities",
-        "choco": "tabby",
-        "content": "Tabby.sh",
-        "description": "Tabby is a highly configurable terminal emulator, SSH and serial client for Windows, macOS and Linux",
-        "link": "https://tabby.sh/",
-        "winget": "Eugeny.Tabby",
         "foss": true
     },
     "tagscanner": {
@@ -2415,15 +2352,6 @@
         "winget": "DigitalScholar.Zotero",
         "foss": true
     },
-    "zoxide": {
-        "category": "Utilities",
-        "choco": "zoxide",
-        "content": "Zoxide",
-        "description": "Zoxide is a fast and efficient directory changer (cd) that helps you navigate your file system with ease.",
-        "link": "https://github.com/ajeetdsouza/zoxide",
-        "winget": "ajeetdsouza.zoxide",
-        "foss": true
-    },
     "Canva.Affinity": {
         "category": "Multimedia",
         "choco": "na",
@@ -2655,24 +2583,6 @@
         "description": "Process Explorer is a task manager and system monitor.",
         "link": "https://learn.microsoft.com/sysinternals/downloads/process-explorer",
         "winget": "Microsoft.Sysinternals.ProcessExplorer",
-        "foss": false
-    },
-    "dismtools": {
-        "category": "Utilities",
-        "choco": "dismtools",
-        "content": "DISMTools",
-        "description": "DISMTools is a fast, customizable GUI for the DISM utility, supporting Windows images from Windows 7 onward. It handles installations on any drive, offers project support, and lets users tweak settings like color modes, language, and DISM versions; powered by both native DISM and a managed DISM API.",
-        "link": "https://github.com/CodingWonders/DISMTools",
-        "winget": "CodingWondersSoftware.DISMTools.Stable",
-        "foss": true
-    },
-    "ntlite": {
-        "category": "Utilities",
-        "choco": "ntlite-free",
-        "content": "NTLite",
-        "description": "Integrate updates, drivers, automate Windows and application setup, speedup Windows deployment process and have it all set for the next time.",
-        "link": "https://ntlite.com",
-        "winget": "Nlitesoft.NTLite",
         "foss": false
     },
     "roblox": {
