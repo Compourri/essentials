@@ -2617,6 +2617,15 @@
         "winget": "ArtCraft.GridCraft",
         "foss": true
     },
+    "deckcraft": {
+        "category": "Office",
+        "choco": "deckcraft",
+        "content": "DeckCraft",
+        "description": "DeckCraft is a free presentation app that opens PowerPoint files, part of the Craft App Suite. Early version: keep a copy of important presentations.",
+        "link": "https://getartcraft.com/apps/deckcraft",
+        "winget": "ArtCraft.DeckCraft",
+        "foss": true
+    },
     "mailcraft": {
         "category": "Office",
         "choco": "mailcraft",
