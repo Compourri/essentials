@@ -98,7 +98,7 @@
         "category": "Microsoft",
         "choco": "autoruns",
         "content": "Autoruns",
-        "description": "This utility shows you what programs are configured to run during system bootup or login",
+        "description": "Shows everything that starts with Windows and lets you turn items off. For advanced users: turning off the wrong item can cause problems.",
         "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
         "winget": "Microsoft.Sysinternals.Autoruns"
     },
@@ -426,23 +426,23 @@
     },
     "dotnet8": {
         "category": "Microsoft",
-        "choco": "dotnet-8.0-runtime",
+        "choco": "dotnet-8.0-desktopruntime",
         "content": ".NET Desktop Runtime 8",
-        "description": ".NET Desktop Runtime 8 is a runtime environment required for running applications developed with .NET 8.",
+        "description": "Needed by some apps built with .NET 8. Microsoft ended support in November 2026, so only install it if an app asks for it.",
         "link": "https://dotnet.microsoft.com/download/dotnet/8.0",
         "winget": "Microsoft.DotNet.DesktopRuntime.8"
     },
     "dotnet9": {
         "category": "Microsoft",
-        "choco": "dotnet-9.0-runtime",
+        "choco": "dotnet-9.0-desktopruntime",
         "content": ".NET Desktop Runtime 9",
-        "description": ".NET Desktop Runtime 9 is a runtime environment required for running applications developed with .NET 9.",
+        "description": "Needed by some apps built with .NET 9. Microsoft ended support in November 2026, so only install it if an app asks for it.",
         "link": "https://dotnet.microsoft.com/download/dotnet/9.0",
         "winget": "Microsoft.DotNet.DesktopRuntime.9"
     },
     "dotnet10": {
         "category": "Microsoft",
-        "choco": "dotnet-10.0-runtime",
+        "choco": "dotnet-10.0-desktopruntime",
         "content": ".NET Desktop Runtime 10",
         "description": ".NET Desktop Runtime 10 is a runtime environment required for running applications developed with .NET 10.",
         "link": "https://dotnet.microsoft.com/download/dotnet/10.0",
@@ -1153,8 +1153,8 @@
     "Microsoft365": {
         "category": "Microsoft",
         "choco": "na",
-        "content": "Microsoft 365",
-        "description": "Microsoft 365 Apps for enterprise is the most productive and most secure Office experience for enterprises, allowing your teams to work together seamlessly from anywhere, anytime.",
+        "content": "Microsoft 365 (Work or School)",
+        "description": "Word, Excel, PowerPoint, and Outlook for work or school accounts. May remove older versions of Office. With a Personal or Family plan, install it from your Microsoft account page instead.",
         "link": "https://www.microsoft.com/en-us/microsoft-365/download-office",
         "winget": "Microsoft.Office"
     },
@@ -1546,7 +1546,7 @@
         "category": "Microsoft",
         "choco": "na",
         "content": "PC Manager",
-        "description": "Safeguard your PC in a quiet and reliable way",
+        "description": "Free Microsoft tool for cleaning up files, managing storage, and choosing which apps start with Windows.",
         "link": "https://pcmanager.microsoft.com/en-us",
         "winget": "msstore:9PM860492SZD"
     },
@@ -1615,22 +1615,6 @@
         "link": "https://safing.io/",
         "winget": "Safing.Portmaster",
         "foss": true
-    },
-    "powerautomate": {
-        "category": "Microsoft",
-        "choco": "powerautomatedesktop",
-        "content": "Power Automate",
-        "description": "Using Power Automate Desktop you can automate tasks on the desktop as well as the Web.",
-        "link": "https://www.microsoft.com/en-us/power-platform/products/power-automate",
-        "winget": "Microsoft.PowerAutomateDesktop"
-    },
-    "powerbi": {
-        "category": "Microsoft",
-        "choco": "powerbi",
-        "content": "Power BI",
-        "description": "Create stunning reports and visualizations with Power BI Desktop. It puts visual analytics at your fingertips with intuitive report authoring. Drag-and-drop to place content exactly where you want it on the flexible and fluid canvas. Quickly discover patterns as you explore a single unified view of linked, interactive visualizations.",
-        "link": "https://www.microsoft.com/en-us/power-platform/products/power-bi/",
-        "winget": "Microsoft.PowerBI"
     },
     "powershell": {
         "category": "Microsoft",
@@ -2131,17 +2115,26 @@
         "category": "Microsoft",
         "choco": "na",
         "content": "Visual C++ x86",
-        "description": "Visual C++ 2015-2022 32-bit redistributable package installs runtime components of Visual C++ libraries required to run 32-bit applications.",
-        "link": "https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads",
+        "description": "Files needed to run many 32-bit games and apps built with Visual C++ 2015 or later.",
+        "link": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
         "winget": "Microsoft.VCRedist.2015+.x86"
     },
     "vc2015_64": {
         "category": "Microsoft",
         "choco": "na",
         "content": "Visual C++ x64",
-        "description": "Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications.",
-        "link": "https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads",
+        "description": "Files needed to run many 64-bit games and apps built with Visual C++ 2015 or later.",
+        "link": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
         "winget": "Microsoft.VCRedist.2015+.x64"
+    },
+    "vcredistlegacy": {
+        "category": "Microsoft",
+        "choco": "na",
+        "content": "Visual C++ for Older Apps",
+        "description": "Installs Visual C++ 2008, 2010, 2012, and 2013 for older games and apps with missing DLL errors. Microsoft no longer supports these versions, so only install them if an app needs them.",
+        "link": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+        "winget": "Microsoft.VCRedist.2008.x86;Microsoft.VCRedist.2008.x64;Microsoft.VCRedist.2010.x86;Microsoft.VCRedist.2010.x64;Microsoft.VCRedist.2012.x86;Microsoft.VCRedist.2012.x64;Microsoft.VCRedist.2013.x86;Microsoft.VCRedist.2013.x64",
+        "foss": false
     },
     "ventoy": {
         "category": "Utilities",
