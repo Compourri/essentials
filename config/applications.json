@@ -270,11 +270,11 @@
     },
     "Cinebench": {
         "category": "Benchmarking",
-        "choco": "Maxon.CinebenchR23",
+        "choco": "na",
         "content": "Cinebench",
-        "description": "Cinebench is a tool to compare CPU and graphics performance across various systems and platforms",
+        "description": "Cinebench tests CPU and graphics performance so you can compare your PC with others. Installs the current version from the Microsoft Store. Large download.",
         "link": "https://www.maxon.net/en/cinebench",
-        "winget": "Maxon.CinebenchR23"
+        "winget": "msstore:9PGZKJC81Q7J"
     },
     "claude": {
         "category": "AI",
@@ -570,7 +570,7 @@
     },
     "escrcpy": {
         "category": "Smartphone",
-        "choco": "scrcpy",
+        "choco": "na",
         "content": "Escrcpy",
         "description": "Display and control your Android device with a Graphical Interface of Scrcpy powered by Electron.",
         "link": "https://github.com/viarotel-org/escrcpy",
@@ -1143,7 +1143,7 @@
     },
     "mattermost": {
         "category": "Communications",
-        "choco": "mattermost",
+        "choco": "mattermost-desktop",
         "content": "Mattermost",
         "description": "Mattermost is an open-source, self-hosted messaging platform for team communication, offering channels, file sharing, and integrations.",
         "link": "https://mattermost.com/",
@@ -1910,7 +1910,7 @@
     },
     "teams": {
         "category": "Communications",
-        "choco": "microsoft-teams",
+        "choco": "na",
         "content": "Teams",
         "description": "Microsoft Teams is a collaboration platform that integrates with Office 365 and offers chat, video conferencing, file sharing, and more.",
         "link": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software",
@@ -2537,7 +2537,7 @@
         "content": "Internet Download Manager",
         "description": "Internet Download Manager is a download manager for accelerating, resuming, and scheduling file downloads.",
         "link": "https://www.internetdownloadmanager.com/",
-        "winget": "Tonec.InternetDownloadManager",
+        "winget": "na",
         "foss": false
     },
     "nanazip": {
