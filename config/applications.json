@@ -717,14 +717,6 @@
         "winget": "ForceAutoHDR.7gxycn08",
         "foss": true
     },
-    "foxpdfeditor": {
-        "category": "Office",
-        "choco": "na",
-        "content": "Foxit PDF Editor",
-        "description": "Foxit PDF Editor is a feature-rich PDF editor and viewer with a familiar ribbon-style interface.",
-        "link": "https://www.foxit.com/pdf-editor/",
-        "winget": "Foxit.PhantomPDF"
-    },
     "foxpdfreader": {
         "category": "Office",
         "choco": "foxitreader",
@@ -1124,15 +1116,6 @@
         "link": "https://lockhunter.com/",
         "winget": "CrystalRich.LockHunter"
     },
-    "logseq": {
-        "category": "Office",
-        "choco": "logseq",
-        "content": "Logseq",
-        "description": "Logseq is a versatile knowledge management and note-taking application designed for the digital thinker. With a focus on the interconnectedness of ideas, Logseq allows users to seamlessly organize their thoughts through a combination of hierarchical outlines and bi-directional linking. It supports both structured and unstructured content, enabling users to create a personalized knowledge graph that adapts to their evolving ideas and insights.",
-        "link": "https://logseq.com/",
-        "winget": "Logseq.Logseq",
-        "foss": true
-    },
     "malwarebytes": {
         "category": "Security",
         "choco": "malwarebytes",
@@ -1361,7 +1344,7 @@
     },
     "okular": {
         "category": "Office",
-        "choco": "okular",
+        "choco": "na",
         "content": "Okular",
         "description": "Okular is a versatile document viewer with advanced features.",
         "link": "https://okular.kde.org/",
@@ -1785,8 +1768,8 @@
     },
     "simplenote": {
         "category": "Office",
-        "choco": "simplenote",
-        "content": "simplenote",
+        "choco": "na",
+        "content": "Simplenote",
         "description": "Simplenote is an easy way to keep notes, lists, ideas and more.",
         "link": "https://simplenote.com/",
         "winget": "Automattic.Simplenote",
@@ -2340,15 +2323,6 @@
         "winget": "Zimwiki.Zim",
         "foss": true
     },
-    "znote": {
-        "category": "Office",
-        "choco": "na",
-        "content": "Znote",
-        "description": "Znote is a note-taking application.",
-        "link": "https://znote.io/",
-        "winget": "alagrede.znote",
-        "foss": true
-    },
     "zoom": {
         "category": "Communications",
         "choco": "zoom",
@@ -2618,11 +2592,63 @@
     },
     "pdfcraft": {
         "category": "Office",
-        "choco": "na",
+        "choco": "pdfcraft",
         "content": "PDFCraft",
-        "description": "PDFCraft is a tool to view, manage, and edit PDF documents as part of the Craft App Suite.",
+        "description": "PDFCraft is a tool to view, manage, and edit PDF documents as part of the Craft App Suite. Early version: keep a copy of important PDFs.",
         "link": "https://getartcraft.com/apps",
         "winget": "ArtCraft.PdfCraft",
+        "foss": true
+    },
+    "wordcraft": {
+        "category": "Office",
+        "choco": "wordcraft",
+        "content": "WordCraft",
+        "description": "WordCraft is a free word processor that opens Word documents, part of the Craft App Suite. Early version: keep a copy of important documents.",
+        "link": "https://getartcraft.com/apps/wordcraft",
+        "winget": "ArtCraft.WordCraft",
+        "foss": true
+    },
+    "gridcraft": {
+        "category": "Office",
+        "choco": "gridcraft",
+        "content": "GridCraft",
+        "description": "GridCraft is a free spreadsheet app that opens Excel workbooks, part of the Craft App Suite. Early version: keep a copy of important spreadsheets.",
+        "link": "https://getartcraft.com/apps/gridcraft",
+        "winget": "ArtCraft.GridCraft",
+        "foss": true
+    },
+    "mailcraft": {
+        "category": "Office",
+        "choco": "mailcraft",
+        "content": "MailCraft",
+        "description": "MailCraft is a free email, calendar and contacts app, made by a community team for the Craft App Suite. Beta version: keep your current email app too. Only available through Chocolatey.",
+        "link": "https://mailcraft.work/",
+        "winget": "na",
+        "foss": true
+    },
+    "kindle": {
+        "category": "Office",
+        "choco": "na",
+        "content": "Amazon Kindle",
+        "description": "Read your Kindle books on your PC. Requires Windows 11 and an Amazon account.",
+        "link": "https://apps.microsoft.com/detail/9P8JQ0JJSTLL",
+        "winget": "msstore:9P8JQ0JJSTLL"
+    },
+    "icloud": {
+        "category": "Office",
+        "choco": "na",
+        "content": "iCloud",
+        "description": "Access your iCloud photos, files and passwords from your PC. Requires an Apple account.",
+        "link": "https://support.apple.com/en-us/103232",
+        "winget": "msstore:9PKTQ5699M62"
+    },
+    "anki": {
+        "category": "Office",
+        "choco": "anki",
+        "content": "Anki",
+        "description": "Anki is a free flashcard app that helps you remember what you study by showing each card just before you would forget it.",
+        "link": "https://apps.ankiweb.net/",
+        "winget": "Anki.Anki",
         "foss": true
     },
     "solidcraft": {
