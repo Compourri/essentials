@@ -64,7 +64,7 @@
         "category": "Utilities",
         "choco": "anydesk",
         "content": "AnyDesk",
-        "description": "AnyDesk is a remote desktop software that enables users to access and control computers remotely. It is known for its fast connection and low latency.",
+        "description": "AnyDesk is a remote desktop software that enables users to access and control computers remotely. It is known for its fast connection and low latency. Warning: never give access to someone who phones you unexpectedly.",
         "link": "https://anydesk.com/",
         "winget": "AnyDesk.AnyDesk"
     },
@@ -171,15 +171,6 @@
         "description": "Experience the best of Android Gaming with BlueStacks, the world’s leading ‘Android for PC’ gaming platform",
         "link": "https://www.bluestacks.com/",
         "winget": "BlueStack.BlueStacks"
-    },
-    "BorderlessGaming": {
-        "category": "Utilities",
-        "choco": "borderlessgaming",
-        "content": "Borderless Gaming",
-        "description": "Play your favorite games in a borderless window; no more time consuming alt-tabs.",
-        "link": "https://github.com/Codeusa/Borderless-Gaming",
-        "winget": "na",
-        "foss": true
     },
     "brave": {
         "category": "Browsers",
@@ -632,7 +623,7 @@
     },
     "fileconverter": {
         "category": "Utilities",
-        "choco": "file-converter",
+        "choco": "na",
         "content": "File-Converter",
         "description": "File Converter is a very simple tool which allows you to convert and compress one or several file(s) using the context menu in windows explorer.",
         "link": "https://file-converter.io/",
@@ -641,7 +632,7 @@
     },
     "filelight": {
         "category": "Utilities",
-        "choco": "filelight",
+        "choco": "na",
         "content": "Filelight",
         "description": "Filelight is an application to visualize the disk usage on your computer by showing folders using an easy-to-understand view of concentric rings.",
         "link": "https://apps.kde.org/filelight/",
@@ -728,7 +719,7 @@
     },
     "freedownloadmanager": {
         "category": "Utilities",
-        "choco": "FreeDownloadManager",
+        "choco": "na",
         "content": "Free Download Manager",
         "description": "It's a powerful modern download accelerator and organizer with torrent support.",
         "link": "https://www.freedownloadmanager.org/",
@@ -776,15 +767,6 @@
         "description": "GIMP is a versatile open-source raster graphics editor used for tasks such as photo retouching, image editing, and image composition.",
         "link": "https://www.gimp.org/",
         "winget": "GIMP.GIMP.3",
-        "foss": true
-    },
-    "githubdesktop": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "Github Desktop",
-        "description": "Github Desktop is a simple and intuitive way to use Git and GitHub on your computer.",
-        "link": "https://desktop.github.com/",
-        "winget": "GitHub.GitHubDesktop",
         "foss": true
     },
     "gog": {
@@ -864,14 +846,6 @@
         "link": "https://heroicgameslauncher.com/",
         "winget": "HeroicGamesLauncher.HeroicGamesLauncher",
         "foss": true
-    },
-    "hexeditor": {
-        "category": "Utilities",
-        "choco": "HxD",
-        "content": "HxD Hex Editor",
-        "description": "HxD is a free hex editor that allows you to edit, view, search, and analyze binary files.",
-        "link": "https://mh-nexus.de/en/hxd/",
-        "winget": "MHNexus.HxD"
     },
     "hwinfo": {
         "category": "Benchmarking",
@@ -979,7 +953,7 @@
     },
     "JoyToKey": {
         "category": "Utilities",
-        "choco": "joytokey",
+        "choco": "na",
         "content": "JoyToKey",
         "description": "enables PC game controllers to emulate the keyboard and mouse input",
         "link": "https://joytokey.net/en/",
@@ -1064,14 +1038,6 @@
         "link": "https://librewolf-community.gitlab.io/",
         "winget": "LibreWolf.LibreWolf",
         "foss": true
-    },
-    "linkshellextension": {
-        "category": "Utilities",
-        "choco": "linkshellextension",
-        "content": "Link Shell extension",
-        "description": "Link Shell Extension (LSE) provides for the creation of Hardlinks, Junctions, Volume Mountpoints, Symbolic Links, a folder cloning process that utilises Hardlinks or Symbolic Links and a copy process taking care of Junctions, Symbolic Links, and Hardlinks. LSE, as its name implies is implemented as a Shell extension and is accessed from Windows Explorer, or similar file/folder managers.",
-        "link": "https://schinagl.priv.at/nt/hardlinkshellext/hardlinkshellext.html",
-        "winget": "HermannSchinagl.LinkShellExtension"
     },
     "livelywallpaper": {
         "category": "Utilities",
@@ -1682,7 +1648,7 @@
     "rufus": {
         "category": "Utilities",
         "choco": "rufus",
-        "content": "Rufus Imager",
+        "content": "Rufus",
         "description": "Rufus is a utility that helps format and create bootable USB drives, such as USB keys or pen drives.",
         "link": "https://rufus.ie/",
         "winget": "Rufus.Rufus",
@@ -1691,7 +1657,7 @@
     "sdio": {
         "category": "Utilities",
         "choco": "sdio",
-        "content": "Snappy Driver",
+        "content": "Snappy Driver Installer",
         "description": "Snappy Driver Installer Origin is a free and open-source driver updater with a vast driver database for Windows.",
         "link": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
         "winget": "GlennDelahoy.SnappyDriverInstallerOrigin",
@@ -1775,14 +1741,6 @@
         "link": "https://slack.com/",
         "winget": "SlackTechnologies.Slack"
     },
-    "spacesniffer": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "SpaceSniffer",
-        "description": "A tool application that lets you understand how folders and files are structured on your disks",
-        "link": "http://www.uderzo.it/main_products/space_sniffer/",
-        "winget": "UderzoSoftware.SpaceSniffer"
-    },
     "speedtest": {
         "category": "Benchmarking",
         "choco": "speedtest-by-ookla",
@@ -1851,15 +1809,6 @@
         "link": "https://benchmark.unigine.com/superposition",
         "winget": "Unigine.SuperpositionBenchmark"
     },
-    "syncthingtray": {
-        "category": "Utilities",
-        "choco": "syncthingtray",
-        "content": "Syncthingtray",
-        "description": "Might be the alternative for Synctrayzor. Windows tray utility / filesystem watcher / launcher for Syncthing",
-        "link": "https://github.com/Martchus/syncthingtray",
-        "winget": "Martchus.syncthingtray",
-        "foss": true
-    },
     "synctrayzor": {
         "category": "Utilities",
         "choco": "synctrayzor",
@@ -1890,7 +1839,7 @@
         "category": "Utilities",
         "choco": "teamviewer",
         "content": "TeamViewer",
-        "description": "TeamViewer is a popular remote access and support software that allows you to connect to and control remote devices.",
+        "description": "TeamViewer is a popular remote access and support software that allows you to connect to and control remote devices. Warning: never give access to someone who phones you unexpectedly.",
         "link": "https://www.teamviewer.com/",
         "winget": "TeamViewer.TeamViewer"
     },
@@ -1950,7 +1899,7 @@
         "category": "Utilities",
         "choco": "TightVNC",
         "content": "TightVNC",
-        "description": "TightVNC is a free and Open Source remote desktop software that lets you access and control a computer over the network. With its intuitive interface, you can interact with the remote screen as if you were sitting in front of it. You can open files, launch applications, and perform other actions on the remote desktop almost as if you were physically there",
+        "description": "TightVNC is a free and Open Source remote desktop software that lets you access and control a computer over the network. With its intuitive interface, you can interact with the remote screen as if you were sitting in front of it. You can open files, launch applications, and perform other actions on the remote desktop almost as if you were physically there. Warning: never give access to someone who phones you unexpectedly.",
         "link": "https://www.tightvnc.com/",
         "winget": "GlavSoft.TightVNC",
         "foss": true
@@ -1997,15 +1946,6 @@
         "description": "Ubisoft Connect is Ubisoft's digital distribution and online gaming service, providing access to Ubisoft's games and services.",
         "link": "https://ubisoftconnect.com/",
         "winget": "Ubisoft.Connect"
-    },
-    "ultravnc": {
-        "category": "Utilities",
-        "choco": "ultravnc",
-        "content": "UltraVNC",
-        "description": "UltraVNC is a powerful, easy to use and free - remote pc access software - that can display the screen of another computer (via internet or network) on your own screen. The program allows you to use your mouse and keyboard to control the other PC remotely. It means that you can work on a remote computer, as if you were sitting in front of it, right from your current location.",
-        "link": "https://uvnc.com/",
-        "winget": "uvncbvba.UltraVNC",
-        "foss": true
     },
     "uad": {
         "category": "Smartphone",
@@ -2182,7 +2122,7 @@
         "choco": "wingetui",
         "content": "UniGetUI",
         "description": "UniGetUI is a GUI for Winget, Chocolatey, and other Windows CLI package managers.",
-        "link": "https://www.marticliment.com/wingetui/",
+        "link": "https://devolutions.net/unigetui/",
         "winget": "Devolutions.UniGetUI",
         "foss": true
     },
@@ -2212,22 +2152,6 @@
         "winget": "WireGuard.WireGuard",
         "foss": true
     },
-    "wisetoys": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "WiseToys",
-        "description": "WiseToys is a set of utilities and tools designed to enhance and optimize your Windows experience.",
-        "link": "https://toys.wisecleaner.com/",
-        "winget": "WiseCleaner.WiseToys"
-    },
-    "WiseProgramUninstaller": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "Wise Uninstaller",
-        "description": "Wise Program Uninstaller is the perfect solution for uninstalling Windows programs, allowing you to uninstall applications quickly and completely using its simple and user-friendly interface.",
-        "link": "https://www.wisecleaner.com/wise-program-uninstaller.html",
-        "winget": "WiseCleaner.WiseProgramUninstaller"
-    },
     "wisprflow": {
         "category": "AI",
         "choco": "na",
@@ -2236,14 +2160,6 @@
         "link": "https://wisprflow.ai/",
         "winget": "WisprFlow.WisprFlow",
         "foss": false
-    },
-    "wizfile": {
-        "category": "Utilities",
-        "choco": "na",
-        "content": "WizFile",
-        "description": "Find files by name on your hard drives almost instantly.",
-        "link": "https://antibody-software.com/wizfile/",
-        "winget": "AntibodySoftware.WizFile"
     },
     "wiztree": {
         "category": "Utilities",
@@ -2691,6 +2607,47 @@
         "description": "Back up, restore and manage Huawei phones and tablets from your PC.",
         "link": "https://consumer.huawei.com/za/support/hisuite/",
         "winget": "Huawei.HiSuite"
+    },
+    "hasleobackup": {
+        "category": "Utilities",
+        "choco": "na",
+        "content": "Hasleo Backup Suite Free",
+        "description": "Backs up your whole PC, including Windows, so you can restore it if a drive fails. Free for home use.",
+        "link": "https://www.easyuefi.com/backup-software/backup-suite-free.html",
+        "winget": "Hasleo.BackupSuiteFree"
+    },
+    "recuva": {
+        "category": "Utilities",
+        "choco": "na",
+        "content": "Recuva",
+        "description": "Recovers deleted files. Stop using the drive and run it as soon as possible for the best chance of recovery.",
+        "link": "https://www.ccleaner.com/recuva",
+        "winget": "Piriform.Recuva"
+    },
+    "logioptionsplus": {
+        "category": "Utilities",
+        "choco": "logioptionsplus",
+        "content": "Logitech Options+",
+        "description": "Customise the buttons and settings of Logitech mice, keyboards and webcams.",
+        "link": "https://www.logitech.com/software/logi-options-plus",
+        "winget": "Logitech.OptionsPlus"
+    },
+    "logitechghub": {
+        "category": "Utilities",
+        "choco": "lghub",
+        "content": "Logitech G HUB",
+        "description": "Settings, lighting and game profiles for Logitech G gaming mice, keyboards and headsets.",
+        "link": "https://www.logitechg.com/en-us/innovation/g-hub.html",
+        "winget": "Logitech.GHUB"
+    },
+    "twinkletray": {
+        "category": "Utilities",
+        "choco": "twinkle-tray",
+        "content": "Twinkle Tray",
+        "description": "Change the brightness of external monitors from the taskbar.",
+        "link": "https://twinkletray.com/",
+        "winget": "xanderfrangos.twinkletray",
+        "foss": true
     },
     "solidcraft": {
         "category": "Multimedia",
