@@ -1012,15 +1012,6 @@
         "winget": "KDE.Krita",
         "foss": true
     },
-    "ladybird": {
-        "category": "Browsers",
-        "choco": "na",
-        "content": "Ladybird (Alpha)",
-        "description": "Independent browser with its own engine, made by a non-profit. Early alpha for trying out: some sites will not work and it may crash, so do not use it for banking or important logins.",
-        "link": "https://ladybird.org/",
-        "winget": "LadybirdBrowser.Ladybird",
-        "foss": true
-    },
     "libreoffice": {
         "category": "Office",
         "choco": "libreoffice-fresh",
