@@ -48,7 +48,7 @@
         "content": "AIMP",
         "description": "AIMP is a feature-rich music player with support for various audio formats, playlists, and customizable user interface.",
         "link": "https://www.aimp.ru/",
-        "winget": "na"
+        "winget": "msstore:9PCLLLH15SMT"
     },
     "AmbieWhiteNoise": {
         "category": "Utilities",
@@ -76,14 +76,23 @@
         "link": "https://anydesk.com/",
         "winget": "AnyDesk.AnyDesk"
     },
-    "artcraftlauncher": {
+    "appledevices": {
         "category": "Multimedia",
-        "choco": "artcraft",
-        "content": "ArtCraft Launcher",
-        "description": "ArtCraft Launcher is a free and open-source hub to install, update and open every app in the Craft App Suite from one place, rebuilt in pure Rust.",
-        "link": "https://getartcraft.com/apps",
-        "winget": "na",
-        "foss": true
+        "choco": "na",
+        "content": "Apple Devices",
+        "description": "Back up, update, restore, and sync an iPhone or iPad from your PC.",
+        "link": "https://support.apple.com/en-us/118290",
+        "winget": "msstore:9NP83LWLPZ9K",
+        "foss": false
+    },
+    "applemusic": {
+        "category": "Multimedia",
+        "choco": "na",
+        "content": "Apple Music",
+        "description": "Play and manage your music library and iTunes purchases, or stream with an Apple Music subscription.",
+        "link": "https://support.apple.com/en-us/118290",
+        "winget": "msstore:9PFHDD62MXS1",
+        "foss": false
     },
     "audacity": {
         "category": "Multimedia",
@@ -249,6 +258,15 @@
         "description": "OpenAI's AI assistant for everyday questions, writing, and longer tasks. Includes the Codex coding agent.",
         "link": "https://openai.com/chatgpt/desktop/",
         "winget": "OpenAI.ChatGPT",
+        "foss": false
+    },
+    "capcut": {
+        "category": "Multimedia",
+        "choco": "na",
+        "content": "CapCut",
+        "description": "Easy video editor for TikTok, Reels, and other short videos. Free, but some features need a paid plan.",
+        "link": "https://www.capcut.com/",
+        "winget": "ByteDance.CapCut",
         "foss": false
     },
     "chrome": {
@@ -649,7 +667,7 @@
     },
     "firealpaca": {
         "category": "Multimedia",
-        "choco": "firealpaca",
+        "choco": "na",
         "content": "Fire Alpaca",
         "description": "Fire Alpaca is a free digital painting software that provides a wide range of drawing tools and a user-friendly interface.",
         "link": "https://firealpaca.com/",
@@ -680,15 +698,6 @@
         "description": "Floorp is an open-source web browser project that aims to provide a simple and fast browsing experience.",
         "link": "https://floorp.app/",
         "winget": "Ablaze.Floorp",
-        "foss": true
-    },
-    "flameshot": {
-        "category": "Multimedia",
-        "choco": "na",
-        "content": "Flameshot",
-        "description": "Flameshot is a powerful yet simple to use screenshot software, offering annotation and editing features.",
-        "link": "https://flameshot.org/",
-        "winget": "Flameshot.Flameshot",
         "foss": true
     },
     "foobar": {
@@ -944,7 +953,7 @@
         "category": "Multimedia",
         "choco": "itunes",
         "content": "iTunes",
-        "description": "iTunes is a media player, media library, and online radio broadcaster application developed by Apple Inc.",
+        "description": "Apple's older media app, now mainly for podcasts and audiobooks. Use Apple Music for music and Apple Devices for iPhone and iPad backups.",
         "link": "https://www.apple.com/itunes/",
         "winget": "Apple.iTunes"
     },
@@ -1017,15 +1026,6 @@
         "description": "KeePassXC is a cross-platform, open-source password manager with strong encryption features.",
         "link": "https://keepassxc.org/",
         "winget": "KeePassXCTeam.KeePassXC",
-        "foss": true
-    },
-    "kicad": {
-        "category": "Multimedia",
-        "choco": "na",
-        "content": "Kicad",
-        "description": "Kicad is an open-source EDA tool. It's a good starting point for those who want to do electrical design and is even used by professionals in the industry.",
-        "link": "https://www.kicad.org/",
-        "winget": "KiCad.KiCad",
         "foss": true
     },
     "klite": {
@@ -1299,23 +1299,6 @@
         "winget": "Nextcloud.NextcloudDesktop",
         "foss": true
     },
-    "nglide": {
-        "category": "Multimedia",
-        "choco": "na",
-        "content": "nGlide",
-        "description": "nGlide is a 3Dfx Voodoo Glide wrapper. It allows you to play games that use Glide API on modern graphics cards without the need for a 3Dfx Voodoo graphics card.",
-        "link": "https://www.zeus-software.com/downloads/nglide",
-        "winget": "ZeusSoftware.nGlide"
-    },
-    "nomacs": {
-        "category": "Multimedia",
-        "choco": "nomacs",
-        "content": "Nomacs",
-        "description": "Nomacs is a free, open-source image viewer that supports multiple platforms. It features basic image editing capabilities and supports a variety of image formats.",
-        "link": "https://nomacs.org/",
-        "winget": "nomacs.nomacs",
-        "foss": true
-    },
     "notepadplus": {
         "category": "Office",
         "choco": "notepadplusplus",
@@ -1435,15 +1418,6 @@
         "description": "OpenRGB is an open-source RGB lighting control software designed to manage and control RGB lighting for various components and peripherals.",
         "link": "https://openrgb.org/",
         "winget": "OpenRGB.OpenRGB",
-        "foss": true
-    },
-    "openscad": {
-        "category": "Multimedia",
-        "choco": "openscad",
-        "content": "OpenSCAD",
-        "description": "OpenSCAD is a free and open-source script-based 3D CAD modeler. It is especially useful for creating parametric designs for 3D printing.",
-        "link": "https://www.openscad.org/",
-        "winget": "OpenSCAD.OpenSCAD",
         "foss": true
     },
     "openshell": {
@@ -1695,15 +1669,6 @@
         "link": "https://remoteplay.dl.playstation.net/remoteplay/lang/gb/",
         "winget": "PlayStation.PSRemotePlay"
     },
-    "qgis": {
-        "category": "Multimedia",
-        "choco": "qgis",
-        "content": "QGIS",
-        "description": "QGIS (Quantum GIS) is an open-source Geographic Information System (GIS) software that enables users to create, edit, visualize, analyze, and publish geospatial information on Windows, Mac, and Linux platforms.",
-        "link": "https://qgis.org/en/site/",
-        "winget": "OSGeo.QGIS",
-        "foss": true
-    },
     "quicklook": {
         "category": "Utilities",
         "choco": "na",
@@ -1887,8 +1852,8 @@
         "winget": "Valve.Steam"
     },
     "stremio": {
-        "winget": "Stremio.Stremio",
-        "choco": "stremio",
+        "winget": "Stremio.Stremio.Beta",
+        "choco": "na",
         "category": "Multimedia",
         "content": "Stremio",
         "link": "https://www.stremio.com/",
@@ -1937,14 +1902,6 @@
         "link": "https://github.com/GermanCoding/SyncTrayzor",
         "winget": "GermanCoding.SyncTrayzor",
         "foss": true
-    },
-    "tagscanner": {
-        "category": "Multimedia",
-        "choco": "tagscanner",
-        "content": "TagScanner",
-        "description": "TagScanner is a powerful tool for organizing and managing your music collection",
-        "link": "https://www.xdlab.ru/en/",
-        "winget": "SergeySerkov.TagScanner"
     },
     "TcNoAccSwitcher": {
         "category": "Games",
@@ -2350,11 +2307,11 @@
     },
     "xnview": {
         "category": "Multimedia",
-        "choco": "xnview",
-        "content": "XnView classic",
-        "description": "XnView is an efficient image viewer, browser and converter for Windows.",
-        "link": "https://www.xnview.com/en/xnview/",
-        "winget": "XnSoft.XnView.Classic"
+        "choco": "xnviewmp",
+        "content": "XnView MP",
+        "description": "View, organize, and convert photos in hundreds of formats. Free for personal use.",
+        "link": "https://www.xnview.com/en/xnview-mp/",
+        "winget": "XnSoft.XnViewMP"
     },
     "xournal": {
         "category": "Office",
@@ -2674,7 +2631,7 @@
         "content": "SolidCraft",
         "description": "SolidCraft is a 3D CAD and modeling application as part of the Craft App Suite.",
         "link": "https://getartcraft.com/apps",
-        "winget": "na",
+        "winget": "bherbruck.SolidCraft",
         "foss": true
     }
 }
