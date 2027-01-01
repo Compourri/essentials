@@ -42,15 +42,6 @@
         "winget": "ToEverything.AFFiNE",
         "foss": true
     },
-    "ai-as-workspace": {
-        "category": "AI",
-        "choco": "na",
-        "content": "AI as Workspace",
-        "description": "Workspace-style AI chat client with multiple workspaces, plugins, and local-first design; open-source (BSD-3-Clause).",
-        "link": "https://aiaw.app/",
-        "winget": "NitroRCr.AIasWorkspace",
-        "foss": true
-    },
     "aimp": {
         "category": "Multimedia",
         "choco": "aimp",
@@ -785,6 +776,15 @@
         "link": "https://www.nvidia.com/en-us/geforce-now/",
         "winget": "Nvidia.GeForceNow"
     },
+    "gemini": {
+        "category": "AI",
+        "choco": "na",
+        "content": "Gemini",
+        "description": "Google's AI assistant for Windows, for asking questions, writing, and creating images from your desktop.",
+        "link": "https://gemini.google/desktop/",
+        "winget": "Google.GeminiDesktop",
+        "foss": false
+    },
     "gimp": {
         "category": "Multimedia",
         "choco": "gimp",
@@ -819,15 +819,6 @@
         "link": "https://www.google.com/drive/",
         "winget": "Google.GoogleDrive"
     },
-    "gpt4all": {
-        "category": "AI",
-        "choco": "gpt4all",
-        "content": "GPT4All",
-        "description": "Open-source desktop application to run LLMs locally with an emphasis on privacy (MIT-licensed codebase).",
-        "link": "https://nomic.ai/gpt4all",
-        "winget": "nomic.gpt4all",
-        "foss": true
-    },
     "gpuz": {
         "category": "Benchmarking",
         "choco": "gpu-z",
@@ -835,6 +826,15 @@
         "description": "GPU-Z provides detailed information about your graphics card and GPU.",
         "link": "https://www.techpowerup.com/gpuz/",
         "winget": "TechPowerUp.GPU-Z"
+    },
+    "grammarly": {
+        "category": "AI",
+        "choco": "na",
+        "content": "Grammarly",
+        "description": "Writing assistant that checks spelling, grammar, and tone as you type in your desktop apps and browser.",
+        "link": "https://www.grammarly.com/desktop/windows",
+        "winget": "Grammarly.Grammarly",
+        "foss": false
     },
     "greenshot": {
         "category": "Multimedia",
@@ -861,15 +861,6 @@
         "description": "The Chromium-based web browser made for people, with love. Best privacy by default, unbiased ad-blocking, no bloat and no noise.",
         "link": "https://helium.computer",
         "winget": "ImputNet.Helium",
-        "foss": true
-    },
-    "hermesdesktop": {
-        "category": "AI",
-        "choco": "na",
-        "content": "Hermes Desktop",
-        "description": "Hermes Desktop is a native desktop app for chatting with Hermes Agent, a self-improving open-source AI assistant with tool use, memory, skills, and messaging integrations.",
-        "link": "https://github.com/fathah/hermes-desktop",
-        "winget": "fathah.HermesDesktop",
         "foss": true
     },
     "heroiclauncher": {
