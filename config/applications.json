@@ -2346,6 +2346,15 @@
         "winget": "subhra74.XtremeDownloadManager",
         "foss": true
     },
+    "xenia": {
+        "category": "Games",
+        "choco": "na",
+        "content": "Xenia Manager",
+        "description": "Xbox 360 emulator made easier: installs Xenia Canary with one click and helps keep it up to date. Open the Manage page and click Install next to Xenia Canary. You need to supply your own games. Installs without a Start menu shortcut.",
+        "link": "https://github.com/xenia-manager/xenia-manager",
+        "winget": "Microsoft.DotNet.DesktopRuntime.10;XeniaManager.XeniaManager",
+        "foss": true
+    },
     "xnview": {
         "category": "Multimedia",
         "choco": "xnview",
