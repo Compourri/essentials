@@ -111,6 +111,7 @@ if (Test-Path $tweaksPath) {
     $content = Get-Content $tweaksPath -Raw
     $content = $content -replace 'WinUtil modifications', 'Software Essentials modifications'
     $content = $content -replace 'created by WinUtil', 'created by Software Essentials'
+    $content = $content -replace 'https://winutil\.christitus\.com/', 'https://compourri.github.io/essentials/'
     $content | Set-Content $tweaksPath -NoNewline
     Write-Host "  [OK] config/tweaks.json" -ForegroundColor Green
 }
@@ -207,6 +208,7 @@ if (Test-Path $featurePath) {
     $content = Get-Content $featurePath -Raw
     $content = $content -replace 'CTT PowerShell Profile', 'PowerShell Profile'
     $content = $content -replace 'ChrisTitusTech/powershell-profile', 'Compourri/powershell-profile'
+    $content = $content -replace 'https://winutil\.christitus\.com/', 'https://compourri.github.io/essentials/'
     $content | Set-Content $featurePath -NoNewline
     Write-Host "  [OK] config/feature.json (PS Profile)" -ForegroundColor Green
 }
@@ -219,6 +221,9 @@ if (Test-Path $astroConfigPath) {
     $content = $content -replace "title: 'WinUtil'", "title: 'Essentials'"
     $content = $content -replace 'https://winutil\.christitus\.com/', 'https://compourri.github.io/essentials/'
     $content = $content -replace 'https://github\.com/ChrisTitusTech/winutil', 'https://github.com/Compourri/essentials'
+    # Project Pages are served from /essentials; upstream's site sits at a domain root
+    $content = $content -replace "(site: 'https://compourri\.github\.io/essentials/',)(?!\s*base:)", "`$1`r`n`tbase: '/essentials',"
+    $content = $content -replace 'branding/navlogo\.png', 'branding/navlogo.webp'
     $content | Set-Content $astroConfigPath -NoNewline
     Write-Host "  [OK] docs/astro.config.mjs" -ForegroundColor Green
 }
@@ -231,6 +236,15 @@ if (Test-Path $siteLinksPath) {
     $content = $content -replace 'href: ''https://forum\.christitus\.com/''', "href: 'https://github.com/Compourri/essentials/discussions'"
     $content | Set-Content $siteLinksPath -NoNewline
     Write-Host "  [OK] docs/src/site-links.ts" -ForegroundColor Green
+}
+
+# --- docs/src/components/Header.astro ---
+$headerPath = Join-Path $repoRoot "docs\src\components\Header.astro"
+if (Test-Path $headerPath) {
+    $content = Get-Content $headerPath -Raw
+    $content = $content -creplace 'href="/(guides|contributing|code-reference|faq|knownissues)/', 'href="/essentials/$1/'
+    $content | Set-Content $headerPath -NoNewline
+    Write-Host "  [OK] docs/src/components/Header.astro" -ForegroundColor Green
 }
 
 # --- docs/src/components/Footer.astro ---
@@ -278,6 +292,9 @@ if (Test-Path $docsContent) {
         # negative lookaheads protect code identifiers like Invoke-WinUtilISO, WinUtilMessage, winutil.ps1)
         $content = $content -creplace '(?<![\w.-])WinUtil(?!\w)', 'Essentials'
         $content = $content -creplace '(?<![\w.-])Winutil(?!\w)', 'Essentials'
+
+        # Root-relative page links need the /essentials base path
+        $content = $content -creplace '(\]\(|href="|link: )/(guides|contributing|code-reference|faq|knownissues)(?=[/")])', '$1/essentials/$2'
 
         if ($content -ne $original) {
             $content | Set-Content $file.FullName -NoNewline

@@ -37,14 +37,14 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 					<div id="site-nav-panel" class="site-nav-panel">
 						<div class="site-nav-panel-group">
 							<p class="site-nav-panel-heading">Documentation</p>
-							<a href="/guides/">User Guides</a>
-							<a href="/contributing/">Contribution Guides</a>
-							<a href="/code-reference/architecture/">Code Reference</a>
+							<a href="/essentials/guides/">User Guides</a>
+							<a href="/essentials/contributing/">Contribution Guides</a>
+							<a href="/essentials/code-reference/architecture/">Code Reference</a>
 						</div>
 						<div class="site-nav-panel-group">
 							<p class="site-nav-panel-heading">Help</p>
-							<a href="/faq/">FAQ</a>
-							<a href="/knownissues/">Known Issues</a>
+							<a href="/essentials/faq/">FAQ</a>
+							<a href="/essentials/knownissues/">Known Issues</a>
 							<a href={siteLinks.forums.href} target="_blank" rel="noreferrer">{siteLinks.forums.label}</a>
 						</div>
 						<a class="site-nav-panel-link" href={siteLinks.store.href} target="_blank" rel="noreferrer">{siteLinks.store.label}</a>
@@ -62,9 +62,9 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 					<summary class="site-nav-link">Documentation</summary>
 				</details>
 				<div class="site-nav-menu">
-					<a href="/guides/">User Guides</a>
-					<a href="/contributing/">Contribution Guides</a>
-					<a href="/code-reference/architecture/">Code Reference</a>
+					<a href="/essentials/guides/">User Guides</a>
+					<a href="/essentials/contributing/">Contribution Guides</a>
+					<a href="/essentials/code-reference/architecture/">Code Reference</a>
 				</div>
 			</div>
 			{/* "Help" dropdown. */}
@@ -73,8 +73,8 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 					<summary class="site-nav-link">Help</summary>
 				</details>
 				<div class="site-nav-menu">
-					<a href="/faq/">FAQ</a>
-					<a href="/knownissues/">Known Issues</a>
+					<a href="/essentials/faq/">FAQ</a>
+					<a href="/essentials/knownissues/">Known Issues</a>
 					<a href={siteLinks.forums.href} target="_blank" rel="noreferrer">{siteLinks.forums.label}</a>
 				</div>
 			</div>

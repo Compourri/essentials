@@ -98,7 +98,7 @@ function Get-GeneratedFromNote {
         [string]$SourceRelativePath
     )
 
-    $githubUrl = "https://github.com/ChrisTitusTech/winutil/blob/main/$SourceRelativePath"
+    $githubUrl = "https://github.com/Compourri/essentials/blob/main/$SourceRelativePath"
     $note  = ":::note`r`n"
     $note += "This page is generated from [``$SourceRelativePath``]($githubUrl). Do not edit this page directly.`r`n"
     $note += ":::`r`n`r`n"
@@ -261,14 +261,14 @@ $publicFunctionsDir  = "$repoRoot/functions/public"
 $privateFunctionsDir = "$repoRoot/functions/private"
 
 $itemnametocut = 'WPF(WinUtil|Toggle|Features?|Tweaks?|Panel|Fix(es)?)?'
-$baseUrl       = "https://winutil.christitus.com"
+$baseUrl       = "https://compourri.github.io/essentials"
 
 # Categories with generated docs
 $documentedCategories = @(
     "Essential Tweaks",
     "z__Advanced Tweaks - CAUTION",
     "Customize Preferences",
-    "Performance Plans",
+    "Performance Plans - Not for Laptops",
     "Features",
     "Fixes",
     "Legacy Windows Panels",

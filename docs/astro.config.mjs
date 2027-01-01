@@ -6,12 +6,13 @@ import { siteLinks } from './src/site-links.ts';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://compourri.github.io/essentials/',
+	base: '/essentials',
 	integrations: [
 		starlight({
 			title: 'Essentials',
 			description: "Chris Titus Tech's Windows Utility — install apps, apply tweaks, run fixes, and manage Windows from one place.",
 			logo: {
-				src: './src/assets/branding/navlogo.png',
+				src: './src/assets/branding/navlogo.webp',
 				replacesTitle: true,
 			},
 			favicon: '/favicon.svg',

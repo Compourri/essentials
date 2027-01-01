@@ -1,0 +1,24 @@
+---
+title: "Activate Windows & Office"
+description: "Downloads and runs the activation script to activate Windows and Office products using KMS."
+editUrl: false
+---
+
+:::note
+This page is generated from [`functions/public/Invoke-WPFActivateWindowsOffice.ps1`](https://github.com/Compourri/essentials/blob/main/functions/public/Invoke-WPFActivateWindowsOffice.ps1). Do not edit this page directly.
+:::
+
+```powershell title="functions/public/Invoke-WPFActivateWindowsOffice.ps1"
+function Invoke-WPFActivateWindowsOffice {
+    <#
+    .SYNOPSIS
+        Activates Windows and Office using KMS
+
+    .DESCRIPTION
+        Downloads and runs the activation script from compourri.co.za/KMS
+        to activate Windows and Office products.
+    #>
+
+    Invoke-WinUtilKMS
+}
+```

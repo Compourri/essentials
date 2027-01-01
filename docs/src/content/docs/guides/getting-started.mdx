@@ -172,7 +172,7 @@ For common Windows issues:
 3. Select the appropriate fix:
    - **Reset Network**: Fixes network connectivity issues
    - **Reset Windows Update**: Resolves update problems
-   - **System Corruption Scan**: Repairs corrupted system files
+   - **System Corruption Scan**: Checks the disk, repairs the Windows image with DISM, then repairs system files with SFC. If DISM requires a restart, restart Windows and run `sfc /scannow` as administrator to finish.
    - **WinGet Reinstall**: Fixes package manager issues
 
 ### Changing DNS servers
@@ -225,15 +225,15 @@ If the launch command fails:
 - Retry from a normal PowerShell session rather than a restricted enterprise shell profile.
 - If the command starts and then closes immediately, reopen Terminal as Administrator and run it again so you can read the error output.
 
-If it still fails, check the [Known Issues](/knownissues/) page.
+If it still fails, check the [Known Issues](/essentials/knownissues/) page.
 
 ## Next steps
 
 Now that you're set up, explore these guides:
 
-- [Applications Guide](/guides/application/) — Learn about installing, upgrading, and uninstalling software
-- [Tweaks Guide](/guides/tweaks/) — Understand system optimizations
-- [FAQ](/faq/) — Common questions and answers
+- [Applications Guide](/essentials/guides/application/) — Learn about installing, upgrading, and uninstalling software
+- [Tweaks Guide](/essentials/guides/tweaks/) — Understand system optimizations
+- [FAQ](/essentials/faq/) — Common questions and answers
 
 ## Exporting a diagnostics report
 
@@ -255,7 +255,7 @@ You'll be asked whether to also bundle the last 7 days of Essentials logs into a
 If you need assistance:
 
 - **Documentation**: Browse this documentation site
-- **Known Issues**: Check the [Known Issues](/knownissues/) page
+- **Known Issues**: Check the [Known Issues](/essentials/knownissues/) page
 - **Discord**: Join the [community Discord server](https://discord.gg/RUbZUZyByQ)
 - **GitHub Issues**: Report bugs on [GitHub](https://github.com/Compourri/essentials/issues)
 - **YouTube**: Watch [video tutorials](https://www.youtube.com/watch?v=6UQZ5oQg8XA)

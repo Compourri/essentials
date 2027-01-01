@@ -505,3 +505,91 @@ Describe "Invoke-WPFundoall" {
         }
     }
 }
+
+Describe "WPFTweaksDeleteTempFiles" {
+    It "preserves PowerShell 7 Windows compatibility proxy folders while removing other temp entries" {
+        $tweaks = Get-Content (Join-Path $PSScriptRoot '..\config\tweaks.json') -Raw | ConvertFrom-Json
+        $scriptBlock = [scriptblock]::Create(($tweaks.WPFTweaksDeleteTempFiles.InvokeScript -join "`n"))
+
+        $savedTemp = $Env:Temp
+        $savedSystemRoot = $Env:SystemRoot
+        $fixture = Join-Path $TestDrive ([guid]::NewGuid().ToString())
+        $userTemp = Join-Path $fixture 'UserTemp'
+        $winTemp = Join-Path $fixture 'Windows\Temp'
+        New-Item -ItemType Directory -Path $userTemp, $winTemp -Force | Out-Null
+        $proxyDir = Join-Path $userTemp 'remoteIpMoProxy_MicrosoftPowerShellManagement_1.0.0.0_localhost_abc'
+        $proxyFile = Join-Path $proxyDir 'proxy.psm1'
+        $regularFile = Join-Path $userTemp 'stale.tmp'
+        $winFile = Join-Path $winTemp 'win.tmp'
+        New-Item -ItemType File -Path $proxyFile, $regularFile, $winFile -Force | Out-Null
+
+        try {
+            $Env:Temp = $userTemp
+            $Env:SystemRoot = Join-Path $fixture 'Windows'
+            & $scriptBlock
+            Test-Path -LiteralPath $proxyFile | Should -BeTrue
+            Test-Path -LiteralPath $regularFile | Should -BeFalse
+            Test-Path -LiteralPath $winFile | Should -BeFalse
+        } finally {
+            $Env:Temp = $savedTemp
+            $Env:SystemRoot = $savedSystemRoot
+        }
+    }
+
+    It "preserves compatibility proxy folders when Temp points to SystemRoot\Temp" {
+        $tweaks = Get-Content (Join-Path $PSScriptRoot '..\config\tweaks.json') -Raw | ConvertFrom-Json
+        $scriptBlock = [scriptblock]::Create(($tweaks.WPFTweaksDeleteTempFiles.InvokeScript -join "`n"))
+
+        $savedTemp = $Env:Temp
+        $savedSystemRoot = $Env:SystemRoot
+        $fixture = Join-Path $TestDrive ([guid]::NewGuid().ToString())
+        $winTemp = Join-Path $fixture 'Windows\Temp'
+        New-Item -ItemType Directory -Path $winTemp -Force | Out-Null
+        $proxyDir = Join-Path $winTemp 'remoteIpMoProxy_MicrosoftPowerShellManagement_1.0.0.0_localhost_abc'
+        $proxyFile = Join-Path $proxyDir 'proxy.psm1'
+        $winFile = Join-Path $winTemp 'win.tmp'
+        New-Item -ItemType File -Path $proxyFile, $winFile -Force | Out-Null
+
+        try {
+            $Env:Temp = $winTemp
+            $Env:SystemRoot = Join-Path $fixture 'Windows'
+            & $scriptBlock
+            Test-Path -LiteralPath $proxyFile | Should -BeTrue
+            Test-Path -LiteralPath $winFile | Should -BeFalse
+        } finally {
+            $Env:Temp = $savedTemp
+            $Env:SystemRoot = $savedSystemRoot
+        }
+    }
+}
+
+Describe "WPFTweaksRevertStartMenu" {
+    It "sets the Start menu feature override and leaves the Store catalog alone" {
+        $tweak = (Get-Content (Join-Path $PSScriptRoot '..\config\tweaks.json') -Raw | ConvertFrom-Json).WPFTweaksRevertStartMenu
+
+        $tweak.registry.Path | Should -Be 'HKLM:\SYSTEM\ControlSet001\Control\FeatureManagement\Overrides\8\3036241548'
+        $tweak.registry.OriginalValue | Should -Be '<RemoveEntry>'
+        $tweak.InvokeScript | Should -BeNullOrEmpty
+        $tweak.UndoScript | Should -BeNullOrEmpty
+    }
+}
+
+Describe "Documentation links" {
+    It "points every <File> entry at a page in our docs" -TestCases @(
+        @{ File = 'tweaks.json' }
+        @{ File = 'feature.json' }
+    ) {
+        $docsRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\docs\src\content\docs')).Path
+        $pages = Get-ChildItem $docsRoot -Recurse -Filter *.mdx | ForEach-Object {
+            'https://compourri.github.io/essentials/' + ($_.FullName.Substring($docsRoot.Length + 1) -replace '\.mdx$', '').Replace('\', '/').ToLowerInvariant()
+        }
+        $config = Get-Content (Join-Path $PSScriptRoot "..\config\$File") -Raw | ConvertFrom-Json
+
+        # The Install Features button has no reference page of its own
+        $broken = $config.PSObject.Properties |
+            Where-Object { $_.Name -ne 'WPFFeatureInstall' -and $_.Value.link -and $_.Value.link -cnotin $pages } |
+            ForEach-Object { "$($_.Name): $($_.Value.link)" }
+
+        $broken | Should -BeNullOrEmpty
+    }
+}
